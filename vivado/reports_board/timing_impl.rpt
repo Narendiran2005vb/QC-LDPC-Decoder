@@ -1,0 +1,922 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2022.2 (win64) Build 3671981 Fri Oct 14 05:00:03 MDT 2022
+| Date         : Sat Nov 28 22:03:08 2026
+| Host         : VBs-Lap running 64-bit major release  (build 9200)
+| Command      : report_timing_summary -delay_type max -max_paths 5 -file C:/Users/NARENDIRAN/Desktop/Diwali/ldpc_decoder_wip_working/ldpc_decoder/vivado/reports_board/timing_impl.rpt
+| Design       : zed_demo_top
+| Device       : 7z020-clg484
+| Speed File   : -1  PRODUCTION 1.12 2019-11-22
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Summary Report
+
+------------------------------------------------------------------------------------------------
+| Timer Settings
+| --------------
+------------------------------------------------------------------------------------------------
+
+  Enable Multi Corner Analysis               :  Yes
+  Enable Pessimism Removal                   :  Yes
+  Pessimism Removal Resolution               :  Nearest Common Node
+  Enable Input Delay Default Clock           :  No
+  Enable Preset / Clear Arcs                 :  No
+  Disable Flight Delays                      :  No
+  Ignore I/O Paths                           :  No
+  Timing Early Launch at Borrowing Latches   :  No
+  Borrow Time for Max Delay Exceptions       :  Yes
+  Merge Timing Exceptions                    :  Yes
+
+  Corner  Analyze    Analyze    
+  Name    Max Paths  Min Paths  
+  ------  ---------  ---------  
+  Slow    Yes        Yes        
+  Fast    Yes        Yes        
+
+
+------------------------------------------------------------------------------------------------
+| Report Methodology
+| ------------------
+------------------------------------------------------------------------------------------------
+
+No report available as report_methodology has not been run prior. Run report_methodology on the current design for the summary of methodology violations.
+
+
+
+check_timing report
+
+Table of Contents
+-----------------
+1. checking no_clock (0)
+2. checking constant_clock (0)
+3. checking pulse_width_clock (0)
+4. checking unconstrained_internal_endpoints (0)
+5. checking no_input_delay (5)
+6. checking no_output_delay (8)
+7. checking multiple_clock (0)
+8. checking generated_clocks (0)
+9. checking loops (0)
+10. checking partial_input_delay (0)
+11. checking partial_output_delay (0)
+12. checking latch_loops (0)
+
+1. checking no_clock (0)
+------------------------
+ There are 0 register/latch pins with no clock.
+
+
+2. checking constant_clock (0)
+------------------------------
+ There are 0 register/latch pins with constant_clock.
+
+
+3. checking pulse_width_clock (0)
+---------------------------------
+ There are 0 register/latch pins which need pulse_width check
+
+
+4. checking unconstrained_internal_endpoints (0)
+------------------------------------------------
+ There are 0 pins that are not constrained for maximum delay.
+
+ There are 0 pins that are not constrained for maximum delay due to constant clock.
+
+
+5. checking no_input_delay (5)
+------------------------------
+ There are 0 input ports with no input delay specified.
+
+ There are 5 input ports with no input delay but user has a false path constraint. (MEDIUM)
+
+
+6. checking no_output_delay (8)
+-------------------------------
+ There are 0 ports with no output delay specified.
+
+ There are 8 ports with no output delay but user has a false path constraint (MEDIUM)
+
+ There are 0 ports with no output delay but with a timing clock defined on it or propagating through it
+
+
+7. checking multiple_clock (0)
+------------------------------
+ There are 0 register/latch pins with multiple clocks.
+
+
+8. checking generated_clocks (0)
+--------------------------------
+ There are 0 generated clocks that are not connected to a clock source.
+
+
+9. checking loops (0)
+---------------------
+ There are 0 combinational loops in the design.
+
+
+10. checking partial_input_delay (0)
+------------------------------------
+ There are 0 input ports with partial input delay specified.
+
+
+11. checking partial_output_delay (0)
+-------------------------------------
+ There are 0 ports with partial output delay specified.
+
+
+12. checking latch_loops (0)
+----------------------------
+ There are 0 combinational latch loops in the design through latch input
+
+
+
+------------------------------------------------------------------------------------------------
+| Design Timing Summary
+| ---------------------
+------------------------------------------------------------------------------------------------
+
+    WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+    -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+      0.098        0.000                      0                42067        2.520        0.000                       0                 28660  
+
+
+All user specified timing constraints are met.
+
+
+------------------------------------------------------------------------------------------------
+| Clock Summary
+| -------------
+------------------------------------------------------------------------------------------------
+
+Clock           Waveform(ns)         Period(ns)      Frequency(MHz)
+-----           ------------         ----------      --------------
+GCLK            {0.000 5.000}        10.000          100.000         
+  g_mmcm.clk0   {0.000 3.500}        7.000           142.857         
+  g_mmcm.clkfb  {0.000 5.000}        10.000          100.000         
+
+
+------------------------------------------------------------------------------------------------
+| Intra Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+Clock               WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+-----               -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+GCLK                                                                                        3.000        0.000                       0                     1  
+  g_mmcm.clk0         0.098        0.000                      0                41561        2.520        0.000                       0                 28656  
+  g_mmcm.clkfb                                                                              7.845        0.000                       0                     3  
+
+
+------------------------------------------------------------------------------------------------
+| Inter Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints  
+----------    --------          -------      -------  ---------------------  -------------------  
+
+
+------------------------------------------------------------------------------------------------
+| Other Path Groups Table
+| -----------------------
+------------------------------------------------------------------------------------------------
+
+Path Group         From Clock         To Clock               WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints  
+----------         ----------         --------               -------      -------  ---------------------  -------------------  
+**async_default**  g_mmcm.clk0        g_mmcm.clk0              0.768        0.000                      0                  506  
+
+
+------------------------------------------------------------------------------------------------
+| Timing Details
+| --------------
+------------------------------------------------------------------------------------------------
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  GCLK
+  To Clock:  GCLK
+
+Setup :           NA  Failing Endpoints,  Worst Slack           NA  ,  Total Violation           NA
+Hold  :           NA  Failing Endpoints,  Worst Slack           NA  ,  Total Violation           NA
+PW    :            0  Failing Endpoints,  Worst Slack        3.000ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Pulse Width Checks
+--------------------------------------------------------------------------------------
+Clock Name:         GCLK
+Waveform(ns):       { 0.000 5.000 }
+Period(ns):         10.000
+Sources:            { GCLK }
+
+Check Type        Corner  Lib Pin            Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location         Pin
+Min Period        n/a     MMCME2_ADV/CLKIN1  n/a            1.249         10.000      8.751      MMCME2_ADV_X0Y0  g_mmcm.mmcm/CLKIN1
+Max Period        n/a     MMCME2_ADV/CLKIN1  n/a            100.000       10.000      90.000     MMCME2_ADV_X0Y0  g_mmcm.mmcm/CLKIN1
+Low Pulse Width   Slow    MMCME2_ADV/CLKIN1  n/a            2.000         5.000       3.000      MMCME2_ADV_X0Y0  g_mmcm.mmcm/CLKIN1
+Low Pulse Width   Fast    MMCME2_ADV/CLKIN1  n/a            2.000         5.000       3.000      MMCME2_ADV_X0Y0  g_mmcm.mmcm/CLKIN1
+High Pulse Width  Slow    MMCME2_ADV/CLKIN1  n/a            2.000         5.000       3.000      MMCME2_ADV_X0Y0  g_mmcm.mmcm/CLKIN1
+High Pulse Width  Fast    MMCME2_ADV/CLKIN1  n/a            2.000         5.000       3.000      MMCME2_ADV_X0Y0  g_mmcm.mmcm/CLKIN1
+
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  g_mmcm.clk0
+  To Clock:  g_mmcm.clk0
+
+Setup :            0  Failing Endpoints,  Worst Slack        0.098ns,  Total Violation        0.000ns
+Hold  :           NA  Failing Endpoints,  Worst Slack           NA  ,  Total Violation           NA
+PW    :            0  Failing Endpoints,  Worst Slack        2.520ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.098ns  (required time - arrival time)
+  Source:                 g_pipe.core/ohd_reg[12][14]/C
+                            (rising edge-triggered cell FDRE clocked by g_mmcm.clk0  {rise@0.000ns fall@3.500ns period=7.000ns})
+  Destination:            g_pipe.core/we_reg[33]/S
+                            (rising edge-triggered cell FDSE clocked by g_mmcm.clk0  {rise@0.000ns fall@3.500ns period=7.000ns})
+  Path Group:             g_mmcm.clk0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            7.000ns  (g_mmcm.clk0 rise@7.000ns - g_mmcm.clk0 rise@0.000ns)
+  Data Path Delay:        6.170ns  (logic 0.456ns (7.391%)  route 5.714ns (92.609%))
+  Logic Levels:           0  
+  Clock Path Skew:        -0.139ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    -1.499ns = ( 5.501 - 7.000 ) 
+    Source Clock Delay      (SCD):    -0.899ns
+    Clock Pessimism Removal (CPR):    0.462ns
+  Clock Uncertainty:      0.070ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.121ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock g_mmcm.clk0 rise edge)
+                                                      0.000     0.000 r  
+    Y9                                                0.000     0.000 r  GCLK (IN)
+                         net (fo=0)                   0.000     0.000    GCLK
+    Y9                   IBUF (Prop_ibuf_I_O)         1.490     1.490 r  GCLK_IBUF_inst/O
+                         net (fo=1, routed)           1.285     2.775    GCLK_IBUF
+    MMCME2_ADV_X0Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -7.343    -4.568 r  g_mmcm.mmcm/CLKOUT0
+                         net (fo=1, routed)           1.855    -2.713    g_mmcm.clk0
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.101    -2.612 r  g_mmcm.bo/O
+                         net (fo=28654, routed)       1.713    -0.899    g_pipe.core/clk
+    SLICE_X64Y85         FDRE                                         r  g_pipe.core/ohd_reg[12][14]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X64Y85         FDRE (Prop_fdre_C_Q)         0.456    -0.443 r  g_pipe.core/ohd_reg[12][14]/Q
+                         net (fo=711, routed)         5.714     5.271    g_pipe.core/p_0_in36_in
+    SLICE_X16Y11         FDSE                                         r  g_pipe.core/we_reg[33]/S
+  -------------------------------------------------------------------    -------------------
+
+                         (clock g_mmcm.clk0 rise edge)
+                                                      7.000     7.000 r  
+    Y9                                                0.000     7.000 r  GCLK (IN)
+                         net (fo=0)                   0.000     7.000    GCLK
+    Y9                   IBUF (Prop_ibuf_I_O)         1.420     8.420 r  GCLK_IBUF_inst/O
+                         net (fo=1, routed)           1.162     9.582    GCLK_IBUF
+    MMCME2_ADV_X0Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -7.438     2.144 r  g_mmcm.mmcm/CLKOUT0
+                         net (fo=1, routed)           1.691     3.835    g_mmcm.clk0
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091     3.926 r  g_mmcm.bo/O
+                         net (fo=28654, routed)       1.574     5.501    g_pipe.core/clk
+    SLICE_X16Y11         FDSE                                         r  g_pipe.core/we_reg[33]/C
+                         clock pessimism              0.462     5.963    
+                         clock uncertainty           -0.070     5.893    
+    SLICE_X16Y11         FDSE (Setup_fdse_C_S)       -0.524     5.369    g_pipe.core/we_reg[33]
+  -------------------------------------------------------------------
+                         required time                          5.369    
+                         arrival time                          -5.271    
+  -------------------------------------------------------------------
+                         slack                                  0.098    
+
+Slack (MET) :             0.098ns  (required time - arrival time)
+  Source:                 g_pipe.core/ohd_reg[12][14]/C
+                            (rising edge-triggered cell FDRE clocked by g_mmcm.clk0  {rise@0.000ns fall@3.500ns period=7.000ns})
+  Destination:            g_pipe.core/we_reg[35]/S
+                            (rising edge-triggered cell FDSE clocked by g_mmcm.clk0  {rise@0.000ns fall@3.500ns period=7.000ns})
+  Path Group:             g_mmcm.clk0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            7.000ns  (g_mmcm.clk0 rise@7.000ns - g_mmcm.clk0 rise@0.000ns)
+  Data Path Delay:        6.170ns  (logic 0.456ns (7.391%)  route 5.714ns (92.609%))
+  Logic Levels:           0  
+  Clock Path Skew:        -0.139ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    -1.499ns = ( 5.501 - 7.000 ) 
+    Source Clock Delay      (SCD):    -0.899ns
+    Clock Pessimism Removal (CPR):    0.462ns
+  Clock Uncertainty:      0.070ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.121ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock g_mmcm.clk0 rise edge)
+                                                      0.000     0.000 r  
+    Y9                                                0.000     0.000 r  GCLK (IN)
+                         net (fo=0)                   0.000     0.000    GCLK
+    Y9                   IBUF (Prop_ibuf_I_O)         1.490     1.490 r  GCLK_IBUF_inst/O
+                         net (fo=1, routed)           1.285     2.775    GCLK_IBUF
+    MMCME2_ADV_X0Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -7.343    -4.568 r  g_mmcm.mmcm/CLKOUT0
+                         net (fo=1, routed)           1.855    -2.713    g_mmcm.clk0
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.101    -2.612 r  g_mmcm.bo/O
+                         net (fo=28654, routed)       1.713    -0.899    g_pipe.core/clk
+    SLICE_X64Y85         FDRE                                         r  g_pipe.core/ohd_reg[12][14]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X64Y85         FDRE (Prop_fdre_C_Q)         0.456    -0.443 r  g_pipe.core/ohd_reg[12][14]/Q
+                         net (fo=711, routed)         5.714     5.271    g_pipe.core/p_0_in36_in
+    SLICE_X16Y11         FDSE                                         r  g_pipe.core/we_reg[35]/S
+  -------------------------------------------------------------------    -------------------
+
+                         (clock g_mmcm.clk0 rise edge)
+                                                      7.000     7.000 r  
+    Y9                                                0.000     7.000 r  GCLK (IN)
+                         net (fo=0)                   0.000     7.000    GCLK
+    Y9                   IBUF (Prop_ibuf_I_O)         1.420     8.420 r  GCLK_IBUF_inst/O
+                         net (fo=1, routed)           1.162     9.582    GCLK_IBUF
+    MMCME2_ADV_X0Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -7.438     2.144 r  g_mmcm.mmcm/CLKOUT0
+                         net (fo=1, routed)           1.691     3.835    g_mmcm.clk0
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091     3.926 r  g_mmcm.bo/O
+                         net (fo=28654, routed)       1.574     5.501    g_pipe.core/clk
+    SLICE_X16Y11         FDSE                                         r  g_pipe.core/we_reg[35]/C
+                         clock pessimism              0.462     5.963    
+                         clock uncertainty           -0.070     5.893    
+    SLICE_X16Y11         FDSE (Setup_fdse_C_S)       -0.524     5.369    g_pipe.core/we_reg[35]
+  -------------------------------------------------------------------
+                         required time                          5.369    
+                         arrival time                          -5.271    
+  -------------------------------------------------------------------
+                         slack                                  0.098    
+
+Slack (MET) :             0.189ns  (required time - arrival time)
+  Source:                 rom/llr_r_reg_1/CLKARDCLK
+                            (rising edge-triggered cell RAMB36E1 clocked by g_mmcm.clk0  {rise@0.000ns fall@3.500ns period=7.000ns})
+  Destination:            g_pipe.core/ap[555].acc_reg[555][6]/D
+                            (rising edge-triggered cell FDRE clocked by g_mmcm.clk0  {rise@0.000ns fall@3.500ns period=7.000ns})
+  Path Group:             g_mmcm.clk0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            7.000ns  (g_mmcm.clk0 rise@7.000ns - g_mmcm.clk0 rise@0.000ns)
+  Data Path Delay:        6.827ns  (logic 1.006ns (14.735%)  route 5.821ns (85.265%))
+  Logic Levels:           1  (LUT5=1)
+  Clock Path Skew:        0.008ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    -1.300ns = ( 5.700 - 7.000 ) 
+    Source Clock Delay      (SCD):    -0.845ns
+    Clock Pessimism Removal (CPR):    0.462ns
+  Clock Uncertainty:      0.070ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.121ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock g_mmcm.clk0 rise edge)
+                                                      0.000     0.000 r  
+    Y9                                                0.000     0.000 r  GCLK (IN)
+                         net (fo=0)                   0.000     0.000    GCLK
+    Y9                   IBUF (Prop_ibuf_I_O)         1.490     1.490 r  GCLK_IBUF_inst/O
+                         net (fo=1, routed)           1.285     2.775    GCLK_IBUF
+    MMCME2_ADV_X0Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -7.343    -4.568 r  g_mmcm.mmcm/CLKOUT0
+                         net (fo=1, routed)           1.855    -2.713    g_mmcm.clk0
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.101    -2.612 r  g_mmcm.bo/O
+                         net (fo=28654, routed)       1.766    -0.845    rom/clk
+    RAMB36_X3Y1          RAMB36E1                                     r  rom/llr_r_reg_1/CLKARDCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X3Y1          RAMB36E1 (Prop_ramb36e1_CLKARDCLK_DOADO[23])
+                                                      0.882     0.037 r  rom/llr_r_reg_1/DOADO[23]
+                         net (fo=72, routed)          5.821     5.858    rom/out[95]
+    SLICE_X96Y129        LUT5 (Prop_lut5_I0_O)        0.124     5.982 r  rom/ap[555].acc[555][6]_i_1/O
+                         net (fo=1, routed)           0.000     5.982    g_pipe.core/ap[555].acc_reg[555][7]_0[5]
+    SLICE_X96Y129        FDRE                                         r  g_pipe.core/ap[555].acc_reg[555][6]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock g_mmcm.clk0 rise edge)
+                                                      7.000     7.000 r  
+    Y9                                                0.000     7.000 r  GCLK (IN)
+                         net (fo=0)                   0.000     7.000    GCLK
+    Y9                   IBUF (Prop_ibuf_I_O)         1.420     8.420 r  GCLK_IBUF_inst/O
+                         net (fo=1, routed)           1.162     9.582    GCLK_IBUF
+    MMCME2_ADV_X0Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -7.438     2.144 r  g_mmcm.mmcm/CLKOUT0
+                         net (fo=1, routed)           1.691     3.835    g_mmcm.clk0
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091     3.926 r  g_mmcm.bo/O
+                         net (fo=28654, routed)       1.774     5.700    g_pipe.core/clk
+    SLICE_X96Y129        FDRE                                         r  g_pipe.core/ap[555].acc_reg[555][6]/C
+                         clock pessimism              0.462     6.162    
+                         clock uncertainty           -0.070     6.093    
+    SLICE_X96Y129        FDRE (Setup_fdre_C_D)        0.079     6.172    g_pipe.core/ap[555].acc_reg[555][6]
+  -------------------------------------------------------------------
+                         required time                          6.172    
+                         arrival time                          -5.982    
+  -------------------------------------------------------------------
+                         slack                                  0.189    
+
+Slack (MET) :             0.193ns  (required time - arrival time)
+  Source:                 g_pipe.core/ohd_reg[12][14]/C
+                            (rising edge-triggered cell FDRE clocked by g_mmcm.clk0  {rise@0.000ns fall@3.500ns period=7.000ns})
+  Destination:            g_pipe.core/wd_reg[171][0]/D
+                            (rising edge-triggered cell FDRE clocked by g_mmcm.clk0  {rise@0.000ns fall@3.500ns period=7.000ns})
+  Path Group:             g_mmcm.clk0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            7.000ns  (g_mmcm.clk0 rise@7.000ns - g_mmcm.clk0 rise@0.000ns)
+  Data Path Delay:        6.670ns  (logic 0.580ns (8.695%)  route 6.090ns (91.305%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Path Skew:        -0.096ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    -1.456ns = ( 5.544 - 7.000 ) 
+    Source Clock Delay      (SCD):    -0.899ns
+    Clock Pessimism Removal (CPR):    0.462ns
+  Clock Uncertainty:      0.070ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.121ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock g_mmcm.clk0 rise edge)
+                                                      0.000     0.000 r  
+    Y9                                                0.000     0.000 r  GCLK (IN)
+                         net (fo=0)                   0.000     0.000    GCLK
+    Y9                   IBUF (Prop_ibuf_I_O)         1.490     1.490 r  GCLK_IBUF_inst/O
+                         net (fo=1, routed)           1.285     2.775    GCLK_IBUF
+    MMCME2_ADV_X0Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -7.343    -4.568 r  g_mmcm.mmcm/CLKOUT0
+                         net (fo=1, routed)           1.855    -2.713    g_mmcm.clk0
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.101    -2.612 r  g_mmcm.bo/O
+                         net (fo=28654, routed)       1.713    -0.899    g_pipe.core/clk
+    SLICE_X64Y85         FDRE                                         r  g_pipe.core/ohd_reg[12][14]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X64Y85         FDRE (Prop_fdre_C_Q)         0.456    -0.443 r  g_pipe.core/ohd_reg[12][14]/Q
+                         net (fo=711, routed)         6.090     5.648    g_pipe.core/core[1].u/p_0_in36_in
+    SLICE_X101Y35        LUT6 (Prop_lut6_I1_O)        0.124     5.772 r  g_pipe.core/core[1].u/wd[171][0]_i_1/O
+                         net (fo=1, routed)           0.000     5.772    g_pipe.core/p_1853_out[0]
+    SLICE_X101Y35        FDRE                                         r  g_pipe.core/wd_reg[171][0]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock g_mmcm.clk0 rise edge)
+                                                      7.000     7.000 r  
+    Y9                                                0.000     7.000 r  GCLK (IN)
+                         net (fo=0)                   0.000     7.000    GCLK
+    Y9                   IBUF (Prop_ibuf_I_O)         1.420     8.420 r  GCLK_IBUF_inst/O
+                         net (fo=1, routed)           1.162     9.582    GCLK_IBUF
+    MMCME2_ADV_X0Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -7.438     2.144 r  g_mmcm.mmcm/CLKOUT0
+                         net (fo=1, routed)           1.691     3.835    g_mmcm.clk0
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091     3.926 r  g_mmcm.bo/O
+                         net (fo=28654, routed)       1.617     5.544    g_pipe.core/clk
+    SLICE_X101Y35        FDRE                                         r  g_pipe.core/wd_reg[171][0]/C
+                         clock pessimism              0.462     6.006    
+                         clock uncertainty           -0.070     5.936    
+    SLICE_X101Y35        FDRE (Setup_fdre_C_D)        0.029     5.965    g_pipe.core/wd_reg[171][0]
+  -------------------------------------------------------------------
+                         required time                          5.965    
+                         arrival time                          -5.772    
+  -------------------------------------------------------------------
+                         slack                                  0.193    
+
+Slack (MET) :             0.196ns  (required time - arrival time)
+  Source:                 g_pipe.core/ohd_reg[12][14]/C
+                            (rising edge-triggered cell FDRE clocked by g_mmcm.clk0  {rise@0.000ns fall@3.500ns period=7.000ns})
+  Destination:            g_pipe.core/wd_reg[171][1]/D
+                            (rising edge-triggered cell FDRE clocked by g_mmcm.clk0  {rise@0.000ns fall@3.500ns period=7.000ns})
+  Path Group:             g_mmcm.clk0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            7.000ns  (g_mmcm.clk0 rise@7.000ns - g_mmcm.clk0 rise@0.000ns)
+  Data Path Delay:        6.669ns  (logic 0.580ns (8.697%)  route 6.089ns (91.303%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Path Skew:        -0.096ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    -1.456ns = ( 5.544 - 7.000 ) 
+    Source Clock Delay      (SCD):    -0.899ns
+    Clock Pessimism Removal (CPR):    0.462ns
+  Clock Uncertainty:      0.070ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.121ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock g_mmcm.clk0 rise edge)
+                                                      0.000     0.000 r  
+    Y9                                                0.000     0.000 r  GCLK (IN)
+                         net (fo=0)                   0.000     0.000    GCLK
+    Y9                   IBUF (Prop_ibuf_I_O)         1.490     1.490 r  GCLK_IBUF_inst/O
+                         net (fo=1, routed)           1.285     2.775    GCLK_IBUF
+    MMCME2_ADV_X0Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -7.343    -4.568 r  g_mmcm.mmcm/CLKOUT0
+                         net (fo=1, routed)           1.855    -2.713    g_mmcm.clk0
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.101    -2.612 r  g_mmcm.bo/O
+                         net (fo=28654, routed)       1.713    -0.899    g_pipe.core/clk
+    SLICE_X64Y85         FDRE                                         r  g_pipe.core/ohd_reg[12][14]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X64Y85         FDRE (Prop_fdre_C_Q)         0.456    -0.443 r  g_pipe.core/ohd_reg[12][14]/Q
+                         net (fo=711, routed)         6.089     5.647    g_pipe.core/core[1].u/p_0_in36_in
+    SLICE_X101Y35        LUT6 (Prop_lut6_I1_O)        0.124     5.771 r  g_pipe.core/core[1].u/wd[171][1]_i_1/O
+                         net (fo=1, routed)           0.000     5.771    g_pipe.core/p_1853_out[1]
+    SLICE_X101Y35        FDRE                                         r  g_pipe.core/wd_reg[171][1]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock g_mmcm.clk0 rise edge)
+                                                      7.000     7.000 r  
+    Y9                                                0.000     7.000 r  GCLK (IN)
+                         net (fo=0)                   0.000     7.000    GCLK
+    Y9                   IBUF (Prop_ibuf_I_O)         1.420     8.420 r  GCLK_IBUF_inst/O
+                         net (fo=1, routed)           1.162     9.582    GCLK_IBUF
+    MMCME2_ADV_X0Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -7.438     2.144 r  g_mmcm.mmcm/CLKOUT0
+                         net (fo=1, routed)           1.691     3.835    g_mmcm.clk0
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091     3.926 r  g_mmcm.bo/O
+                         net (fo=28654, routed)       1.617     5.544    g_pipe.core/clk
+    SLICE_X101Y35        FDRE                                         r  g_pipe.core/wd_reg[171][1]/C
+                         clock pessimism              0.462     6.006    
+                         clock uncertainty           -0.070     5.936    
+    SLICE_X101Y35        FDRE (Setup_fdre_C_D)        0.031     5.967    g_pipe.core/wd_reg[171][1]
+  -------------------------------------------------------------------
+                         required time                          5.967    
+                         arrival time                          -5.771    
+  -------------------------------------------------------------------
+                         slack                                  0.196    
+
+
+
+
+
+Pulse Width Checks
+--------------------------------------------------------------------------------------
+Clock Name:         g_mmcm.clk0
+Waveform(ns):       { 0.000 3.500 }
+Period(ns):         7.000
+Sources:            { g_mmcm.mmcm/CLKOUT0 }
+
+Check Type        Corner  Lib Pin             Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location         Pin
+Min Period        n/a     RAMB18E1/CLKARDCLK  n/a            2.576         7.000       4.424      RAMB18_X0Y0      rom/exp_r_reg/CLKARDCLK
+Min Period        n/a     RAMB18E1/CLKBWRCLK  n/a            2.576         7.000       4.424      RAMB18_X0Y0      rom/exp_r_reg/CLKBWRCLK
+Min Period        n/a     RAMB36E1/CLKARDCLK  n/a            2.576         7.000       4.424      RAMB36_X1Y5      rom/llr_r_reg_0/CLKARDCLK
+Min Period        n/a     RAMB36E1/CLKBWRCLK  n/a            2.576         7.000       4.424      RAMB36_X1Y5      rom/llr_r_reg_0/CLKBWRCLK
+Min Period        n/a     RAMB36E1/CLKARDCLK  n/a            2.576         7.000       4.424      RAMB36_X3Y1      rom/llr_r_reg_1/CLKARDCLK
+Max Period        n/a     MMCME2_ADV/CLKOUT0  n/a            213.360       7.000       206.360    MMCME2_ADV_X0Y0  g_mmcm.mmcm/CLKOUT0
+Low Pulse Width   Slow    SRL16E/CLK          n/a            0.980         3.500       2.520      SLICE_X58Y4      scd_reg[4]_srl5/CLK
+Low Pulse Width   Fast    SRL16E/CLK          n/a            0.980         3.500       2.520      SLICE_X58Y4      scd_reg[4]_srl5/CLK
+Low Pulse Width   Slow    SRLC32E/CLK         n/a            0.980         3.500       2.520      SLICE_X92Y18     g_pipe.core/dl_reg[26][0]_srl27/CLK
+Low Pulse Width   Fast    SRLC32E/CLK         n/a            0.980         3.500       2.520      SLICE_X92Y18     g_pipe.core/dl_reg[26][0]_srl27/CLK
+Low Pulse Width   Slow    SRLC32E/CLK         n/a            0.980         3.500       2.520      SLICE_X42Y67     g_pipe.core/dl_reg[26][100]_srl27/CLK
+High Pulse Width  Slow    SRL16E/CLK          n/a            0.980         3.500       2.520      SLICE_X58Y4      scd_reg[4]_srl5/CLK
+High Pulse Width  Fast    SRL16E/CLK          n/a            0.980         3.500       2.520      SLICE_X58Y4      scd_reg[4]_srl5/CLK
+High Pulse Width  Slow    SRLC32E/CLK         n/a            0.980         3.500       2.520      SLICE_X92Y18     g_pipe.core/dl_reg[26][0]_srl27/CLK
+High Pulse Width  Fast    SRLC32E/CLK         n/a            0.980         3.500       2.520      SLICE_X92Y18     g_pipe.core/dl_reg[26][0]_srl27/CLK
+High Pulse Width  Slow    SRLC32E/CLK         n/a            0.980         3.500       2.520      SLICE_X42Y67     g_pipe.core/dl_reg[26][100]_srl27/CLK
+
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  g_mmcm.clkfb
+  To Clock:  g_mmcm.clkfb
+
+Setup :           NA  Failing Endpoints,  Worst Slack           NA  ,  Total Violation           NA
+Hold  :           NA  Failing Endpoints,  Worst Slack           NA  ,  Total Violation           NA
+PW    :            0  Failing Endpoints,  Worst Slack        7.845ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Pulse Width Checks
+--------------------------------------------------------------------------------------
+Clock Name:         g_mmcm.clkfb
+Waveform(ns):       { 0.000 5.000 }
+Period(ns):         10.000
+Sources:            { g_mmcm.mmcm/CLKFBOUT }
+
+Check Type  Corner  Lib Pin              Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location         Pin
+Min Period  n/a     BUFG/I               n/a            2.155         10.000      7.845      BUFGCTRL_X0Y1    g_mmcm.bfb/I
+Min Period  n/a     MMCME2_ADV/CLKFBOUT  n/a            1.249         10.000      8.751      MMCME2_ADV_X0Y0  g_mmcm.mmcm/CLKFBOUT
+Min Period  n/a     MMCME2_ADV/CLKFBIN   n/a            1.249         10.000      8.751      MMCME2_ADV_X0Y0  g_mmcm.mmcm/CLKFBIN
+Max Period  n/a     MMCME2_ADV/CLKFBIN   n/a            100.000       10.000      90.000     MMCME2_ADV_X0Y0  g_mmcm.mmcm/CLKFBIN
+Max Period  n/a     MMCME2_ADV/CLKFBOUT  n/a            213.360       10.000      203.360    MMCME2_ADV_X0Y0  g_mmcm.mmcm/CLKFBOUT
+
+
+
+---------------------------------------------------------------------------------------------------
+Path Group:  **async_default**
+From Clock:  g_mmcm.clk0
+  To Clock:  g_mmcm.clk0
+
+Setup :            0  Failing Endpoints,  Worst Slack        0.768ns,  Total Violation        0.000ns
+Hold  :           NA  Failing Endpoints,  Worst Slack           NA  ,  Total Violation           NA
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.768ns  (required time - arrival time)
+  Source:                 rst_pipe_reg[1]/C
+                            (rising edge-triggered cell FDCE clocked by g_mmcm.clk0  {rise@0.000ns fall@3.500ns period=7.000ns})
+  Destination:            g_pipe.core/oh_reg[16]_rep__17/CLR
+                            (recovery check against rising-edge clock g_mmcm.clk0  {rise@0.000ns fall@3.500ns period=7.000ns})
+  Path Group:             **async_default**
+  Path Type:              Recovery (Max at Slow Process Corner)
+  Requirement:            7.000ns  (g_mmcm.clk0 rise@7.000ns - g_mmcm.clk0 rise@0.000ns)
+  Data Path Delay:        5.567ns  (logic 0.580ns (10.418%)  route 4.987ns (89.582%))
+  Logic Levels:           1  (LUT1=1)
+  Clock Path Skew:        -0.190ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    -1.531ns = ( 5.469 - 7.000 ) 
+    Source Clock Delay      (SCD):    -0.879ns
+    Clock Pessimism Removal (CPR):    0.462ns
+  Clock Uncertainty:      0.070ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.121ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock g_mmcm.clk0 rise edge)
+                                                      0.000     0.000 r  
+    Y9                                                0.000     0.000 r  GCLK (IN)
+                         net (fo=0)                   0.000     0.000    GCLK
+    Y9                   IBUF (Prop_ibuf_I_O)         1.490     1.490 r  GCLK_IBUF_inst/O
+                         net (fo=1, routed)           1.285     2.775    GCLK_IBUF
+    MMCME2_ADV_X0Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -7.343    -4.568 r  g_mmcm.mmcm/CLKOUT0
+                         net (fo=1, routed)           1.855    -2.713    g_mmcm.clk0
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.101    -2.612 r  g_mmcm.bo/O
+                         net (fo=28654, routed)       1.733    -0.879    clk
+    SLICE_X23Y27         FDCE                                         r  rst_pipe_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X23Y27         FDCE (Prop_fdce_C_Q)         0.456    -0.423 r  rst_pipe_reg[1]/Q
+                         net (fo=6, routed)           1.516     1.094    g_pipe.core/Q[0]
+    SLICE_X58Y27         LUT1 (Prop_lut1_I0_O)        0.124     1.218 f  g_pipe.core/oh[23]_i_2/O
+                         net (fo=528, routed)         3.471     4.689    g_pipe.core/rst_pipe_reg[1]
+    SLICE_X63Y94         FDCE                                         f  g_pipe.core/oh_reg[16]_rep__17/CLR
+  -------------------------------------------------------------------    -------------------
+
+                         (clock g_mmcm.clk0 rise edge)
+                                                      7.000     7.000 r  
+    Y9                                                0.000     7.000 r  GCLK (IN)
+                         net (fo=0)                   0.000     7.000    GCLK
+    Y9                   IBUF (Prop_ibuf_I_O)         1.420     8.420 r  GCLK_IBUF_inst/O
+                         net (fo=1, routed)           1.162     9.582    GCLK_IBUF
+    MMCME2_ADV_X0Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -7.438     2.144 r  g_mmcm.mmcm/CLKOUT0
+                         net (fo=1, routed)           1.691     3.835    g_mmcm.clk0
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091     3.926 r  g_mmcm.bo/O
+                         net (fo=28654, routed)       1.543     5.469    g_pipe.core/clk
+    SLICE_X63Y94         FDCE                                         r  g_pipe.core/oh_reg[16]_rep__17/C
+                         clock pessimism              0.462     5.931    
+                         clock uncertainty           -0.070     5.861    
+    SLICE_X63Y94         FDCE (Recov_fdce_C_CLR)     -0.405     5.456    g_pipe.core/oh_reg[16]_rep__17
+  -------------------------------------------------------------------
+                         required time                          5.456    
+                         arrival time                          -4.689    
+  -------------------------------------------------------------------
+                         slack                                  0.768    
+
+Slack (MET) :             0.768ns  (required time - arrival time)
+  Source:                 rst_pipe_reg[1]/C
+                            (rising edge-triggered cell FDCE clocked by g_mmcm.clk0  {rise@0.000ns fall@3.500ns period=7.000ns})
+  Destination:            g_pipe.core/oh_reg[20]_rep__13/CLR
+                            (recovery check against rising-edge clock g_mmcm.clk0  {rise@0.000ns fall@3.500ns period=7.000ns})
+  Path Group:             **async_default**
+  Path Type:              Recovery (Max at Slow Process Corner)
+  Requirement:            7.000ns  (g_mmcm.clk0 rise@7.000ns - g_mmcm.clk0 rise@0.000ns)
+  Data Path Delay:        5.567ns  (logic 0.580ns (10.418%)  route 4.987ns (89.582%))
+  Logic Levels:           1  (LUT1=1)
+  Clock Path Skew:        -0.190ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    -1.531ns = ( 5.469 - 7.000 ) 
+    Source Clock Delay      (SCD):    -0.879ns
+    Clock Pessimism Removal (CPR):    0.462ns
+  Clock Uncertainty:      0.070ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.121ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock g_mmcm.clk0 rise edge)
+                                                      0.000     0.000 r  
+    Y9                                                0.000     0.000 r  GCLK (IN)
+                         net (fo=0)                   0.000     0.000    GCLK
+    Y9                   IBUF (Prop_ibuf_I_O)         1.490     1.490 r  GCLK_IBUF_inst/O
+                         net (fo=1, routed)           1.285     2.775    GCLK_IBUF
+    MMCME2_ADV_X0Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -7.343    -4.568 r  g_mmcm.mmcm/CLKOUT0
+                         net (fo=1, routed)           1.855    -2.713    g_mmcm.clk0
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.101    -2.612 r  g_mmcm.bo/O
+                         net (fo=28654, routed)       1.733    -0.879    clk
+    SLICE_X23Y27         FDCE                                         r  rst_pipe_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X23Y27         FDCE (Prop_fdce_C_Q)         0.456    -0.423 r  rst_pipe_reg[1]/Q
+                         net (fo=6, routed)           1.516     1.094    g_pipe.core/Q[0]
+    SLICE_X58Y27         LUT1 (Prop_lut1_I0_O)        0.124     1.218 f  g_pipe.core/oh[23]_i_2/O
+                         net (fo=528, routed)         3.471     4.689    g_pipe.core/rst_pipe_reg[1]
+    SLICE_X63Y94         FDCE                                         f  g_pipe.core/oh_reg[20]_rep__13/CLR
+  -------------------------------------------------------------------    -------------------
+
+                         (clock g_mmcm.clk0 rise edge)
+                                                      7.000     7.000 r  
+    Y9                                                0.000     7.000 r  GCLK (IN)
+                         net (fo=0)                   0.000     7.000    GCLK
+    Y9                   IBUF (Prop_ibuf_I_O)         1.420     8.420 r  GCLK_IBUF_inst/O
+                         net (fo=1, routed)           1.162     9.582    GCLK_IBUF
+    MMCME2_ADV_X0Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -7.438     2.144 r  g_mmcm.mmcm/CLKOUT0
+                         net (fo=1, routed)           1.691     3.835    g_mmcm.clk0
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091     3.926 r  g_mmcm.bo/O
+                         net (fo=28654, routed)       1.543     5.469    g_pipe.core/clk
+    SLICE_X63Y94         FDCE                                         r  g_pipe.core/oh_reg[20]_rep__13/C
+                         clock pessimism              0.462     5.931    
+                         clock uncertainty           -0.070     5.861    
+    SLICE_X63Y94         FDCE (Recov_fdce_C_CLR)     -0.405     5.456    g_pipe.core/oh_reg[20]_rep__13
+  -------------------------------------------------------------------
+                         required time                          5.456    
+                         arrival time                          -4.689    
+  -------------------------------------------------------------------
+                         slack                                  0.768    
+
+Slack (MET) :             0.768ns  (required time - arrival time)
+  Source:                 rst_pipe_reg[1]/C
+                            (rising edge-triggered cell FDCE clocked by g_mmcm.clk0  {rise@0.000ns fall@3.500ns period=7.000ns})
+  Destination:            g_pipe.core/oh_reg[20]_rep__14/CLR
+                            (recovery check against rising-edge clock g_mmcm.clk0  {rise@0.000ns fall@3.500ns period=7.000ns})
+  Path Group:             **async_default**
+  Path Type:              Recovery (Max at Slow Process Corner)
+  Requirement:            7.000ns  (g_mmcm.clk0 rise@7.000ns - g_mmcm.clk0 rise@0.000ns)
+  Data Path Delay:        5.567ns  (logic 0.580ns (10.418%)  route 4.987ns (89.582%))
+  Logic Levels:           1  (LUT1=1)
+  Clock Path Skew:        -0.190ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    -1.531ns = ( 5.469 - 7.000 ) 
+    Source Clock Delay      (SCD):    -0.879ns
+    Clock Pessimism Removal (CPR):    0.462ns
+  Clock Uncertainty:      0.070ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.121ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock g_mmcm.clk0 rise edge)
+                                                      0.000     0.000 r  
+    Y9                                                0.000     0.000 r  GCLK (IN)
+                         net (fo=0)                   0.000     0.000    GCLK
+    Y9                   IBUF (Prop_ibuf_I_O)         1.490     1.490 r  GCLK_IBUF_inst/O
+                         net (fo=1, routed)           1.285     2.775    GCLK_IBUF
+    MMCME2_ADV_X0Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -7.343    -4.568 r  g_mmcm.mmcm/CLKOUT0
+                         net (fo=1, routed)           1.855    -2.713    g_mmcm.clk0
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.101    -2.612 r  g_mmcm.bo/O
+                         net (fo=28654, routed)       1.733    -0.879    clk
+    SLICE_X23Y27         FDCE                                         r  rst_pipe_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X23Y27         FDCE (Prop_fdce_C_Q)         0.456    -0.423 r  rst_pipe_reg[1]/Q
+                         net (fo=6, routed)           1.516     1.094    g_pipe.core/Q[0]
+    SLICE_X58Y27         LUT1 (Prop_lut1_I0_O)        0.124     1.218 f  g_pipe.core/oh[23]_i_2/O
+                         net (fo=528, routed)         3.471     4.689    g_pipe.core/rst_pipe_reg[1]
+    SLICE_X63Y94         FDCE                                         f  g_pipe.core/oh_reg[20]_rep__14/CLR
+  -------------------------------------------------------------------    -------------------
+
+                         (clock g_mmcm.clk0 rise edge)
+                                                      7.000     7.000 r  
+    Y9                                                0.000     7.000 r  GCLK (IN)
+                         net (fo=0)                   0.000     7.000    GCLK
+    Y9                   IBUF (Prop_ibuf_I_O)         1.420     8.420 r  GCLK_IBUF_inst/O
+                         net (fo=1, routed)           1.162     9.582    GCLK_IBUF
+    MMCME2_ADV_X0Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -7.438     2.144 r  g_mmcm.mmcm/CLKOUT0
+                         net (fo=1, routed)           1.691     3.835    g_mmcm.clk0
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091     3.926 r  g_mmcm.bo/O
+                         net (fo=28654, routed)       1.543     5.469    g_pipe.core/clk
+    SLICE_X63Y94         FDCE                                         r  g_pipe.core/oh_reg[20]_rep__14/C
+                         clock pessimism              0.462     5.931    
+                         clock uncertainty           -0.070     5.861    
+    SLICE_X63Y94         FDCE (Recov_fdce_C_CLR)     -0.405     5.456    g_pipe.core/oh_reg[20]_rep__14
+  -------------------------------------------------------------------
+                         required time                          5.456    
+                         arrival time                          -4.689    
+  -------------------------------------------------------------------
+                         slack                                  0.768    
+
+Slack (MET) :             0.768ns  (required time - arrival time)
+  Source:                 rst_pipe_reg[1]/C
+                            (rising edge-triggered cell FDCE clocked by g_mmcm.clk0  {rise@0.000ns fall@3.500ns period=7.000ns})
+  Destination:            g_pipe.core/oh_reg[20]_rep__15/CLR
+                            (recovery check against rising-edge clock g_mmcm.clk0  {rise@0.000ns fall@3.500ns period=7.000ns})
+  Path Group:             **async_default**
+  Path Type:              Recovery (Max at Slow Process Corner)
+  Requirement:            7.000ns  (g_mmcm.clk0 rise@7.000ns - g_mmcm.clk0 rise@0.000ns)
+  Data Path Delay:        5.567ns  (logic 0.580ns (10.418%)  route 4.987ns (89.582%))
+  Logic Levels:           1  (LUT1=1)
+  Clock Path Skew:        -0.190ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    -1.531ns = ( 5.469 - 7.000 ) 
+    Source Clock Delay      (SCD):    -0.879ns
+    Clock Pessimism Removal (CPR):    0.462ns
+  Clock Uncertainty:      0.070ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.121ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock g_mmcm.clk0 rise edge)
+                                                      0.000     0.000 r  
+    Y9                                                0.000     0.000 r  GCLK (IN)
+                         net (fo=0)                   0.000     0.000    GCLK
+    Y9                   IBUF (Prop_ibuf_I_O)         1.490     1.490 r  GCLK_IBUF_inst/O
+                         net (fo=1, routed)           1.285     2.775    GCLK_IBUF
+    MMCME2_ADV_X0Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -7.343    -4.568 r  g_mmcm.mmcm/CLKOUT0
+                         net (fo=1, routed)           1.855    -2.713    g_mmcm.clk0
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.101    -2.612 r  g_mmcm.bo/O
+                         net (fo=28654, routed)       1.733    -0.879    clk
+    SLICE_X23Y27         FDCE                                         r  rst_pipe_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X23Y27         FDCE (Prop_fdce_C_Q)         0.456    -0.423 r  rst_pipe_reg[1]/Q
+                         net (fo=6, routed)           1.516     1.094    g_pipe.core/Q[0]
+    SLICE_X58Y27         LUT1 (Prop_lut1_I0_O)        0.124     1.218 f  g_pipe.core/oh[23]_i_2/O
+                         net (fo=528, routed)         3.471     4.689    g_pipe.core/rst_pipe_reg[1]
+    SLICE_X63Y94         FDCE                                         f  g_pipe.core/oh_reg[20]_rep__15/CLR
+  -------------------------------------------------------------------    -------------------
+
+                         (clock g_mmcm.clk0 rise edge)
+                                                      7.000     7.000 r  
+    Y9                                                0.000     7.000 r  GCLK (IN)
+                         net (fo=0)                   0.000     7.000    GCLK
+    Y9                   IBUF (Prop_ibuf_I_O)         1.420     8.420 r  GCLK_IBUF_inst/O
+                         net (fo=1, routed)           1.162     9.582    GCLK_IBUF
+    MMCME2_ADV_X0Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -7.438     2.144 r  g_mmcm.mmcm/CLKOUT0
+                         net (fo=1, routed)           1.691     3.835    g_mmcm.clk0
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091     3.926 r  g_mmcm.bo/O
+                         net (fo=28654, routed)       1.543     5.469    g_pipe.core/clk
+    SLICE_X63Y94         FDCE                                         r  g_pipe.core/oh_reg[20]_rep__15/C
+                         clock pessimism              0.462     5.931    
+                         clock uncertainty           -0.070     5.861    
+    SLICE_X63Y94         FDCE (Recov_fdce_C_CLR)     -0.405     5.456    g_pipe.core/oh_reg[20]_rep__15
+  -------------------------------------------------------------------
+                         required time                          5.456    
+                         arrival time                          -4.689    
+  -------------------------------------------------------------------
+                         slack                                  0.768    
+
+Slack (MET) :             0.768ns  (required time - arrival time)
+  Source:                 rst_pipe_reg[1]/C
+                            (rising edge-triggered cell FDCE clocked by g_mmcm.clk0  {rise@0.000ns fall@3.500ns period=7.000ns})
+  Destination:            g_pipe.core/oh_reg[2]_rep__19/CLR
+                            (recovery check against rising-edge clock g_mmcm.clk0  {rise@0.000ns fall@3.500ns period=7.000ns})
+  Path Group:             **async_default**
+  Path Type:              Recovery (Max at Slow Process Corner)
+  Requirement:            7.000ns  (g_mmcm.clk0 rise@7.000ns - g_mmcm.clk0 rise@0.000ns)
+  Data Path Delay:        5.567ns  (logic 0.580ns (10.418%)  route 4.987ns (89.582%))
+  Logic Levels:           1  (LUT1=1)
+  Clock Path Skew:        -0.190ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    -1.531ns = ( 5.469 - 7.000 ) 
+    Source Clock Delay      (SCD):    -0.879ns
+    Clock Pessimism Removal (CPR):    0.462ns
+  Clock Uncertainty:      0.070ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.121ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock g_mmcm.clk0 rise edge)
+                                                      0.000     0.000 r  
+    Y9                                                0.000     0.000 r  GCLK (IN)
+                         net (fo=0)                   0.000     0.000    GCLK
+    Y9                   IBUF (Prop_ibuf_I_O)         1.490     1.490 r  GCLK_IBUF_inst/O
+                         net (fo=1, routed)           1.285     2.775    GCLK_IBUF
+    MMCME2_ADV_X0Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -7.343    -4.568 r  g_mmcm.mmcm/CLKOUT0
+                         net (fo=1, routed)           1.855    -2.713    g_mmcm.clk0
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.101    -2.612 r  g_mmcm.bo/O
+                         net (fo=28654, routed)       1.733    -0.879    clk
+    SLICE_X23Y27         FDCE                                         r  rst_pipe_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X23Y27         FDCE (Prop_fdce_C_Q)         0.456    -0.423 r  rst_pipe_reg[1]/Q
+                         net (fo=6, routed)           1.516     1.094    g_pipe.core/Q[0]
+    SLICE_X58Y27         LUT1 (Prop_lut1_I0_O)        0.124     1.218 f  g_pipe.core/oh[23]_i_2/O
+                         net (fo=528, routed)         3.471     4.689    g_pipe.core/rst_pipe_reg[1]
+    SLICE_X63Y94         FDCE                                         f  g_pipe.core/oh_reg[2]_rep__19/CLR
+  -------------------------------------------------------------------    -------------------
+
+                         (clock g_mmcm.clk0 rise edge)
+                                                      7.000     7.000 r  
+    Y9                                                0.000     7.000 r  GCLK (IN)
+                         net (fo=0)                   0.000     7.000    GCLK
+    Y9                   IBUF (Prop_ibuf_I_O)         1.420     8.420 r  GCLK_IBUF_inst/O
+                         net (fo=1, routed)           1.162     9.582    GCLK_IBUF
+    MMCME2_ADV_X0Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -7.438     2.144 r  g_mmcm.mmcm/CLKOUT0
+                         net (fo=1, routed)           1.691     3.835    g_mmcm.clk0
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091     3.926 r  g_mmcm.bo/O
+                         net (fo=28654, routed)       1.543     5.469    g_pipe.core/clk
+    SLICE_X63Y94         FDCE                                         r  g_pipe.core/oh_reg[2]_rep__19/C
+                         clock pessimism              0.462     5.931    
+                         clock uncertainty           -0.070     5.861    
+    SLICE_X63Y94         FDCE (Recov_fdce_C_CLR)     -0.405     5.456    g_pipe.core/oh_reg[2]_rep__19
+  -------------------------------------------------------------------
+                         required time                          5.456    
+                         arrival time                          -4.689    
+  -------------------------------------------------------------------
+                         slack                                  0.768    
+
+
+
+
+
