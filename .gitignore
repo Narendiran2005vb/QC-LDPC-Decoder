@@ -21,10 +21,7 @@ sim/*_out.txt
 vivado/proj_board/
 vivado/History/
 vivado/__Previews/
-vivado/reports_par/
-vivado/reports_pipe/
-vivado/reports_serial/
-vivado/reports_zed/
+vivado/proj_sim_*/
 vivado/timing_summary.txt
 vivado/core_paths.txt
 vivado/util_hier.txt
@@ -37,7 +34,7 @@ vivado/util_hier.txt
 *.wcfg
 *.pb
 
-# The six measured reports in vivado/reports_board/ are intentionally tracked.
+# The available .rpt files under vivado/reports_<type>/ are intentionally tracked.
 
 # Genus outputs and source archives
 netlist.v

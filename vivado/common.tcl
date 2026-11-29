@@ -4,7 +4,7 @@
 #          "board"  = zed_demo_top: ROM of test frames + loader + checker + LEDs (the design that goes on the board)
 #          "par"    = generic z=27 parallel decoder (barrel shifters, wide memory muxes; too big for the Z-7020)
 #          "serial" = one check node per clock
-proc part_for {which} { expr {$which eq "par" ? "xc7z100ffg900-2" : "xc7z020clg484-1"} }  ;# ZedBoard = XC7Z020-1CLG484C
+proc part_for {which} { expr {$which eq "par" ? "xc7z020clg484-1" : "xc7z020clg484-1"} }  ;# ZedBoard = XC7Z020-1CLG484C
 
 proc rtl_files {which root} {
     switch $which {

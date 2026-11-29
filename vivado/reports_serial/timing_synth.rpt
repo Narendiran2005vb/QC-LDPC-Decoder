@@ -1,0 +1,1059 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2022.2 (win64) Build 3671981 Fri Oct 14 05:00:03 MDT 2022
+| Date         : Sun Nov 29 15:33:36 2026
+| Host         : VBs-Lap running 64-bit major release  (build 9200)
+| Command      : report_timing_summary -delay_type max -max_paths 5 -file C:/Users/NARENDIRAN/Desktop/Diwali/ldpc_decoder_wip_working/ldpc_decoder/vivado/reports_serial/timing_synth.rpt
+| Design       : ldpc_decoder_top
+| Device       : 7z020-clg484
+| Speed File   : -1  PRODUCTION 1.12 2019-11-22
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Summary Report
+
+------------------------------------------------------------------------------------------------
+| Timer Settings
+| --------------
+------------------------------------------------------------------------------------------------
+
+  Enable Multi Corner Analysis               :  Yes
+  Enable Pessimism Removal                   :  Yes
+  Pessimism Removal Resolution               :  Nearest Common Node
+  Enable Input Delay Default Clock           :  No
+  Enable Preset / Clear Arcs                 :  No
+  Disable Flight Delays                      :  No
+  Ignore I/O Paths                           :  No
+  Timing Early Launch at Borrowing Latches   :  No
+  Borrow Time for Max Delay Exceptions       :  Yes
+  Merge Timing Exceptions                    :  Yes
+
+  Corner  Analyze    Analyze    
+  Name    Max Paths  Min Paths  
+  ------  ---------  ---------  
+  Slow    Yes        Yes        
+  Fast    Yes        Yes        
+
+
+------------------------------------------------------------------------------------------------
+| Report Methodology
+| ------------------
+------------------------------------------------------------------------------------------------
+
+No report available as report_methodology has not been run prior. Run report_methodology on the current design for the summary of methodology violations.
+
+
+
+check_timing report
+
+Table of Contents
+-----------------
+1. checking no_clock (0)
+2. checking constant_clock (0)
+3. checking pulse_width_clock (0)
+4. checking unconstrained_internal_endpoints (0)
+5. checking no_input_delay (5186)
+6. checking no_output_delay (654)
+7. checking multiple_clock (0)
+8. checking generated_clocks (0)
+9. checking loops (0)
+10. checking partial_input_delay (0)
+11. checking partial_output_delay (0)
+12. checking latch_loops (0)
+
+1. checking no_clock (0)
+------------------------
+ There are 0 register/latch pins with no clock.
+
+
+2. checking constant_clock (0)
+------------------------------
+ There are 0 register/latch pins with constant_clock.
+
+
+3. checking pulse_width_clock (0)
+---------------------------------
+ There are 0 register/latch pins which need pulse_width check
+
+
+4. checking unconstrained_internal_endpoints (0)
+------------------------------------------------
+ There are 0 pins that are not constrained for maximum delay.
+
+ There are 0 pins that are not constrained for maximum delay due to constant clock.
+
+
+5. checking no_input_delay (5186)
+---------------------------------
+ There are 5186 input ports with no input delay specified. (HIGH)
+
+ There are 0 input ports with no input delay but user has a false path constraint.
+
+
+6. checking no_output_delay (654)
+---------------------------------
+ There are 654 ports with no output delay specified. (HIGH)
+
+ There are 0 ports with no output delay but user has a false path constraint
+
+ There are 0 ports with no output delay but with a timing clock defined on it or propagating through it
+
+
+7. checking multiple_clock (0)
+------------------------------
+ There are 0 register/latch pins with multiple clocks.
+
+
+8. checking generated_clocks (0)
+--------------------------------
+ There are 0 generated clocks that are not connected to a clock source.
+
+
+9. checking loops (0)
+---------------------
+ There are 0 combinational loops in the design.
+
+
+10. checking partial_input_delay (0)
+------------------------------------
+ There are 0 input ports with partial input delay specified.
+
+
+11. checking partial_output_delay (0)
+-------------------------------------
+ There are 0 ports with partial output delay specified.
+
+
+12. checking latch_loops (0)
+----------------------------
+ There are 0 combinational latch loops in the design through latch input
+
+
+
+------------------------------------------------------------------------------------------------
+| Design Timing Summary
+| ---------------------
+------------------------------------------------------------------------------------------------
+
+    WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+    -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+    -35.457  -770909.562                  42144                58366        2.000        0.000                       0                 21410  
+
+
+Timing constraints are not met.
+
+
+------------------------------------------------------------------------------------------------
+| Clock Summary
+| -------------
+------------------------------------------------------------------------------------------------
+
+Clock  Waveform(ns)         Period(ns)      Frequency(MHz)
+-----  ------------         ----------      --------------
+clk    {0.000 2.500}        5.000           200.000         
+
+
+------------------------------------------------------------------------------------------------
+| Intra Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+Clock             WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+-----             -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+clk               -35.457  -770909.562                  42144                58366        2.000        0.000                       0                 21410  
+
+
+------------------------------------------------------------------------------------------------
+| Inter Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints  
+----------    --------          -------      -------  ---------------------  -------------------  
+
+
+------------------------------------------------------------------------------------------------
+| Other Path Groups Table
+| -----------------------
+------------------------------------------------------------------------------------------------
+
+Path Group    From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints  
+----------    ----------    --------          -------      -------  ---------------------  -------------------  
+
+
+------------------------------------------------------------------------------------------------
+| Timing Details
+| --------------
+------------------------------------------------------------------------------------------------
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  clk
+  To Clock:  clk
+
+Setup :        42144  Failing Endpoints,  Worst Slack      -35.457ns,  Total Violation  -770909.537ns
+Hold  :           NA  Failing Endpoints,  Worst Slack           NA  ,  Total Violation           NA
+PW    :            0  Failing Endpoints,  Worst Slack        2.000ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (VIOLATED) :        -35.457ns  (required time - arrival time)
+  Source:                 cn_cnt_reg[2]/C
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            app_mem/mem_reg[89][3]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (clk rise@5.000ns - clk rise@0.000ns)
+  Data Path Delay:        40.450ns  (logic 14.315ns (35.389%)  route 26.135ns (64.611%))
+  Logic Levels:           54  (CARRY4=14 LUT2=2 LUT3=4 LUT4=3 LUT5=10 LUT6=17 MUXF7=2 MUXF8=2)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 5.924 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=21409, unset)        0.973     0.973    clk
+                         FDCE                                         r  cn_cnt_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+                         FDCE (Prop_fdce_C_Q)         0.518     1.491 r  cn_cnt_reg[2]/Q
+                         net (fo=27, unplaced)        0.733     2.224    app_mem/mem_reg[13][7]_i_48_1
+                         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.808     3.032 r  app_mem/mem_reg[387][7]_i_44/CO[3]
+                         net (fo=1, unplaced)         0.009     3.041    app_mem/mem_reg[387][7]_i_44_n_0
+                         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.256     3.297 r  app_mem/mem_reg[387][7]_i_34/O[2]
+                         net (fo=13, unplaced)        0.955     4.252    app_mem_n_689
+                         LUT3 (Prop_lut3_I0_O)        0.301     4.553 r  mem[387][7]_i_87/O
+                         net (fo=1, unplaced)         0.000     4.553    mem[387][7]_i_87_n_0
+                         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.376     4.929 r  mem_reg[387][7]_i_69/CO[3]
+                         net (fo=1, unplaced)         0.009     4.938    mem_reg[387][7]_i_69_n_0
+                         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.337     5.275 r  mem_reg[387][7]_i_48/O[1]
+                         net (fo=3, unplaced)         0.629     5.904    mem_reg[387][7]_i_48_n_6
+                         LUT4 (Prop_lut4_I1_O)        0.306     6.210 r  mem[387][7]_i_83/O
+                         net (fo=1, unplaced)         0.000     6.210    mem[387][7]_i_83_n_0
+                         CARRY4 (Prop_carry4_S[2]_CO[3])
+                                                      0.380     6.590 r  mem_reg[387][7]_i_50/CO[3]
+                         net (fo=1, unplaced)         0.000     6.590    mem_reg[387][7]_i_50_n_0
+                         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.281     6.871 f  mem_reg[387][7]_i_36/CO[0]
+                         net (fo=4, unplaced)         0.335     7.206    app_mem/CO[0]
+                         LUT5 (Prop_lut5_I1_O)        0.367     7.573 r  app_mem/mem[387][7]_i_37/O
+                         net (fo=9, unplaced)         0.490     8.063    app_mem_n_691
+                         LUT3 (Prop_lut3_I2_O)        0.124     8.187 r  mem[173][7]_i_41/O
+                         net (fo=64, unplaced)        0.537     8.724    m_base_w[3]
+                         LUT4 (Prop_lut4_I0_O)        0.124     8.848 r  mem[132][7]_i_55/O
+                         net (fo=1, unplaced)         0.902     9.750    shift_val[5][2]
+                         LUT6 (Prop_lut6_I0_O)        0.124     9.874 f  mem[132][7]_i_47/O
+                         net (fo=2, unplaced)         0.430    10.304    mem[132][7]_i_47_n_0
+                         LUT4 (Prop_lut4_I0_O)        0.124    10.428 r  mem[189][7]_i_40/O
+                         net (fo=3, unplaced)         0.920    11.348    mem[189][7]_i_40_n_0
+                         LUT5 (Prop_lut5_I0_O)        0.124    11.472 r  mem[132][7]_i_46/O
+                         net (fo=4, unplaced)         0.473    11.945    mem[132][7]_i_46_n_0
+                         LUT6 (Prop_lut6_I5_O)        0.124    12.069 r  mem[132][7]_i_35/O
+                         net (fo=1, unplaced)         0.000    12.069    mem[132][7]_i_35_n_0
+                         CARRY4 (Prop_carry4_S[1]_O[3])
+                                                      0.643    12.712 r  mem_reg[132][7]_i_21/O[3]
+                         net (fo=10, unplaced)        0.661    13.373    shifter/addr05_out[3]
+                         LUT3 (Prop_lut3_I0_O)        0.307    13.680 r  mem[0][0][5][7]_i_843/O
+                         net (fo=127, unplaced)       0.745    14.425    app_mem/mem[0][0][5][7]_i_174_0
+                         MUXF8 (Prop_muxf8_S_O)       0.283    14.708 r  app_mem/mem_reg[0][0][5][7]_i_634/O
+                         net (fo=1, unplaced)         0.717    15.425    app_mem/mem_reg[0][0][5][7]_i_634_n_0
+                         LUT6 (Prop_lut6_I0_O)        0.319    15.744 r  app_mem/mem[0][0][5][7]_i_252/O
+                         net (fo=1, unplaced)         0.000    15.744    app_mem/mem[0][0][5][7]_i_252_n_0
+                         MUXF7 (Prop_muxf7_I1_O)      0.247    15.991 r  app_mem/mem_reg[0][0][5][7]_i_125/O
+                         net (fo=1, unplaced)         0.000    15.991    app_mem/mem_reg[0][0][5][7]_i_125_n_0
+                         MUXF8 (Prop_muxf8_I0_O)      0.098    16.089 r  app_mem/mem_reg[0][0][5][7]_i_69/O
+                         net (fo=2, unplaced)         0.622    16.711    app_mem/mem_reg[0][0][5][7]_i_69_n_0
+                         LUT5 (Prop_lut5_I2_O)        0.319    17.030 r  app_mem/mem[0][0][5][7]_i_37/O
+                         net (fo=1, unplaced)         0.639    17.669    app_mem/app_rd_data[5][1]
+                         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.520    18.189 r  app_mem/mem_reg[0][0][5][7]_i_17/CO[3]
+                         net (fo=1, unplaced)         0.009    18.198    app_mem/mem_reg[0][0][5][7]_i_17_n_0
+                         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.256    18.454 r  app_mem/mem_reg[0][0][5][7]_i_14/O[2]
+                         net (fo=4, unplaced)         0.929    19.383    app_mem/mem[0][0][5][7]_i_30_0[2]
+                         LUT6 (Prop_lut6_I0_O)        0.301    19.684 f  app_mem/mem[213][1]_i_17/O
+                         net (fo=2, unplaced)         0.430    20.114    ctv_mem/mem[0][0][5][7]_i_13_0
+                         LUT6 (Prop_lut6_I1_O)        0.124    20.238 f  ctv_mem/mem[0][0][5][7]_i_20/O
+                         net (fo=16, unplaced)        0.719    20.957    ctv_mem/vtc_masked[5][0]
+                         LUT5 (Prop_lut5_I1_O)        0.124    21.081 r  ctv_mem/mem[0][0][5][7]_i_15/O
+                         net (fo=1, unplaced)         0.449    21.530    ctv_mem/mem[0][0][5][7]_i_15_n_0
+                         LUT6 (Prop_lut6_I1_O)        0.124    21.654 r  ctv_mem/mem[0][0][5][7]_i_10/O
+                         net (fo=18, unplaced)        0.506    22.160    ctv_mem/cnu/(null)[0].b0_in[6]
+                         LUT2 (Prop_lut2_I0_O)        0.119    22.279 r  ctv_mem/mem[0][0][7][7]_i_247/O
+                         net (fo=1, unplaced)         0.000    22.279    ctv_mem/mem[0][0][7][7]_i_247_n_0
+                         CARRY4 (Prop_carry4_DI[3]_CO[3])
+                                                      0.429    22.708 r  ctv_mem/mem_reg[0][0][7][7]_i_119/CO[3]
+                         net (fo=34, unplaced)        0.991    23.699    ctv_mem/mem_reg[0][0][7][7]_i_119_n_0
+                         LUT3 (Prop_lut3_I2_O)        0.124    23.823 f  ctv_mem/mem[0][0][7][0]_i_44/O
+                         net (fo=14, unplaced)        0.500    24.323    ctv_mem/cnu/(null)[0].a1_in__0[2]
+                         LUT6 (Prop_lut6_I4_O)        0.124    24.447 r  ctv_mem/mem[0][0][7][7]_i_480/O
+                         net (fo=1, unplaced)         0.639    25.086    ctv_mem/mem[0][0][7][7]_i_480_n_0
+                         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.520    25.606 r  ctv_mem/mem_reg[0][0][7][7]_i_320/CO[3]
+                         net (fo=7, unplaced)         0.953    26.559    ctv_mem/mem_reg[0][0][7][7]_i_320_n_0
+                         LUT6 (Prop_lut6_I4_O)        0.124    26.683 r  ctv_mem/mem[0][0][7][0]_i_47/O
+                         net (fo=1, unplaced)         0.000    26.683    ctv_mem/mem[0][0][7][0]_i_47_n_0
+                         MUXF7 (Prop_muxf7_I0_O)      0.241    26.924 r  ctv_mem/mem_reg[0][0][7][0]_i_24/O
+                         net (fo=5, unplaced)         0.933    27.857    ctv_mem/cnu/(null)[0].s2__0[2]
+                         LUT6 (Prop_lut6_I3_O)        0.298    28.155 r  ctv_mem/mem[0][0][7][7]_i_175/O
+                         net (fo=1, unplaced)         0.639    28.794    ctv_mem/mem[0][0][7][7]_i_175_n_0
+                         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.520    29.314 r  ctv_mem/mem_reg[0][0][7][7]_i_87/CO[3]
+                         net (fo=12, unplaced)        0.966    30.280    ctv_mem/mem_reg[0][0][7][7]_i_87_n_0
+                         LUT5 (Prop_lut5_I3_O)        0.124    30.404 r  ctv_mem/mem[0][0][7][0]_i_30/O
+                         net (fo=1, unplaced)         0.419    30.823    ctv_mem/mem[0][0][7][0]_i_30_n_0
+                         LUT5 (Prop_lut5_I4_O)        0.124    30.947 r  ctv_mem/mem[0][0][7][0]_i_7/O
+                         net (fo=2, unplaced)         0.460    31.407    ctv_mem/cnu/fsec_return[0]
+                         LUT6 (Prop_lut6_I5_O)        0.124    31.531 r  ctv_mem/mem[0][0][7][0]_i_11/O
+                         net (fo=1, unplaced)         0.000    31.531    ctv_mem/mem[0][0][7][0]_i_11_n_0
+                         CARRY4 (Prop_carry4_S[0]_O[3])
+                                                      0.608    32.139 r  ctv_mem/mem_reg[0][0][7][0]_i_2/O[3]
+                         net (fo=8, unplaced)         0.656    32.795    ctv_mem/mem_reg[0][0][7][0]_i_2_n_4
+                         LUT6 (Prop_lut6_I0_O)        0.307    33.102 r  ctv_mem/mem[0][0][2][3]_i_4/O
+                         net (fo=7, unplaced)         1.146    34.248    ctv_mem/mem_reg[0][0][7][0]_i_3_4
+                         LUT5 (Prop_lut5_I0_O)        0.124    34.372 f  ctv_mem/mem[0][0][2][7]_i_4/O
+                         net (fo=5, unplaced)         0.447    34.819    ctv_mem/mem[0][0][2][4]_i_3_0
+                         LUT5 (Prop_lut5_I2_O)        0.124    34.943 r  ctv_mem/mem[0][0][2][3]_i_5/O
+                         net (fo=16, unplaced)        0.503    35.446    app_mem/mem_reg[381][6]_i_15_0
+                         LUT6 (Prop_lut6_I3_O)        0.124    35.570 r  app_mem/mem[381][6]_i_33/O
+                         net (fo=1, unplaced)         0.000    35.570    app_mem/mem[381][6]_i_33_n_0
+                         CARRY4 (Prop_carry4_S[1]_O[3])
+                                                      0.643    36.213 r  app_mem/mem_reg[381][6]_i_15/O[3]
+                         net (fo=7, unplaced)         0.635    36.848    app_mem/mem_reg[381][6]_i_15_n_4
+                         LUT5 (Prop_lut5_I4_O)        0.307    37.155 r  app_mem/mem[381][6]_i_16/O
+                         net (fo=27, unplaced)        0.516    37.671    app_mem/mem[381][6]_i_16_n_0
+                         LUT6 (Prop_lut6_I3_O)        0.124    37.795 r  app_mem/mem[178][3]_i_9/O
+                         net (fo=97, unplaced)        0.548    38.343    app_mem/mem[178][3]_i_9_n_0
+                         LUT2 (Prop_lut2_I1_O)        0.124    38.467 r  app_mem/mem[383][3]_i_9/O
+                         net (fo=71, unplaced)        0.540    39.007    app_mem/mem[383][3]_i_9_n_0
+                         LUT6 (Prop_lut6_I0_O)        0.124    39.131 r  app_mem/mem[89][3]_i_5/O
+                         net (fo=1, unplaced)         0.449    39.580    app_mem/mem[89][3]_i_5_n_0
+                         LUT6 (Prop_lut6_I4_O)        0.124    39.704 r  app_mem/mem[89][3]_i_4/O
+                         net (fo=1, unplaced)         0.449    40.153    app_mem/mem[89][3]_i_4_n_0
+                         LUT6 (Prop_lut6_I2_O)        0.124    40.277 r  app_mem/mem[89][3]_i_3/O
+                         net (fo=1, unplaced)         0.449    40.726    app_mem/mem[89][3]_i_3_n_0
+                         LUT6 (Prop_lut6_I2_O)        0.124    40.850 r  app_mem/mem[89][3]_i_2/O
+                         net (fo=1, unplaced)         0.449    41.299    app_mem/mem[89][3]_i_2_n_0
+                         LUT5 (Prop_lut5_I4_O)        0.124    41.423 r  app_mem/mem[89][3]_i_1/O
+                         net (fo=1, unplaced)         0.000    41.423    app_mem/mem[89][3]_i_1_n_0
+                         FDRE                                         r  app_mem/mem_reg[89][3]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        5.000     5.000 r  
+                                                      0.000     5.000 r  clk (IN)
+                         net (fo=21409, unset)        0.924     5.924    app_mem/clk
+                         FDRE                                         r  app_mem/mem_reg[89][3]/C
+                         clock pessimism              0.000     5.924    
+                         clock uncertainty           -0.035     5.889    
+                         FDRE (Setup_fdre_C_D)        0.077     5.966    app_mem/mem_reg[89][3]
+  -------------------------------------------------------------------
+                         required time                          5.966    
+                         arrival time                         -41.423    
+  -------------------------------------------------------------------
+                         slack                                -35.457    
+
+Slack (VIOLATED) :        -35.450ns  (required time - arrival time)
+  Source:                 cn_cnt_reg[2]/C
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            app_mem/mem_reg[515][0]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (clk rise@5.000ns - clk rise@0.000ns)
+  Data Path Delay:        40.443ns  (logic 14.315ns (35.396%)  route 26.128ns (64.604%))
+  Logic Levels:           54  (CARRY4=14 LUT2=2 LUT3=4 LUT4=3 LUT5=10 LUT6=17 MUXF7=2 MUXF8=2)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 5.924 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=21409, unset)        0.973     0.973    clk
+                         FDCE                                         r  cn_cnt_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+                         FDCE (Prop_fdce_C_Q)         0.518     1.491 r  cn_cnt_reg[2]/Q
+                         net (fo=27, unplaced)        0.733     2.224    app_mem/mem_reg[13][7]_i_48_1
+                         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.808     3.032 r  app_mem/mem_reg[387][7]_i_44/CO[3]
+                         net (fo=1, unplaced)         0.009     3.041    app_mem/mem_reg[387][7]_i_44_n_0
+                         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.256     3.297 r  app_mem/mem_reg[387][7]_i_34/O[2]
+                         net (fo=13, unplaced)        0.955     4.252    app_mem_n_689
+                         LUT3 (Prop_lut3_I0_O)        0.301     4.553 r  mem[387][7]_i_87/O
+                         net (fo=1, unplaced)         0.000     4.553    mem[387][7]_i_87_n_0
+                         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.376     4.929 r  mem_reg[387][7]_i_69/CO[3]
+                         net (fo=1, unplaced)         0.009     4.938    mem_reg[387][7]_i_69_n_0
+                         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.337     5.275 r  mem_reg[387][7]_i_48/O[1]
+                         net (fo=3, unplaced)         0.629     5.904    mem_reg[387][7]_i_48_n_6
+                         LUT4 (Prop_lut4_I1_O)        0.306     6.210 r  mem[387][7]_i_83/O
+                         net (fo=1, unplaced)         0.000     6.210    mem[387][7]_i_83_n_0
+                         CARRY4 (Prop_carry4_S[2]_CO[3])
+                                                      0.380     6.590 r  mem_reg[387][7]_i_50/CO[3]
+                         net (fo=1, unplaced)         0.000     6.590    mem_reg[387][7]_i_50_n_0
+                         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.281     6.871 f  mem_reg[387][7]_i_36/CO[0]
+                         net (fo=4, unplaced)         0.335     7.206    app_mem/CO[0]
+                         LUT5 (Prop_lut5_I1_O)        0.367     7.573 r  app_mem/mem[387][7]_i_37/O
+                         net (fo=9, unplaced)         0.490     8.063    app_mem_n_691
+                         LUT3 (Prop_lut3_I2_O)        0.124     8.187 r  mem[173][7]_i_41/O
+                         net (fo=64, unplaced)        0.537     8.724    m_base_w[3]
+                         LUT4 (Prop_lut4_I0_O)        0.124     8.848 r  mem[132][7]_i_55/O
+                         net (fo=1, unplaced)         0.902     9.750    shift_val[5][2]
+                         LUT6 (Prop_lut6_I0_O)        0.124     9.874 f  mem[132][7]_i_47/O
+                         net (fo=2, unplaced)         0.430    10.304    mem[132][7]_i_47_n_0
+                         LUT4 (Prop_lut4_I0_O)        0.124    10.428 r  mem[189][7]_i_40/O
+                         net (fo=3, unplaced)         0.920    11.348    mem[189][7]_i_40_n_0
+                         LUT5 (Prop_lut5_I0_O)        0.124    11.472 r  mem[132][7]_i_46/O
+                         net (fo=4, unplaced)         0.473    11.945    mem[132][7]_i_46_n_0
+                         LUT6 (Prop_lut6_I5_O)        0.124    12.069 r  mem[132][7]_i_35/O
+                         net (fo=1, unplaced)         0.000    12.069    mem[132][7]_i_35_n_0
+                         CARRY4 (Prop_carry4_S[1]_O[3])
+                                                      0.643    12.712 r  mem_reg[132][7]_i_21/O[3]
+                         net (fo=10, unplaced)        0.661    13.373    shifter/addr05_out[3]
+                         LUT3 (Prop_lut3_I0_O)        0.307    13.680 r  mem[0][0][5][7]_i_843/O
+                         net (fo=127, unplaced)       0.745    14.425    app_mem/mem[0][0][5][7]_i_174_0
+                         MUXF8 (Prop_muxf8_S_O)       0.283    14.708 r  app_mem/mem_reg[0][0][5][7]_i_634/O
+                         net (fo=1, unplaced)         0.717    15.425    app_mem/mem_reg[0][0][5][7]_i_634_n_0
+                         LUT6 (Prop_lut6_I0_O)        0.319    15.744 r  app_mem/mem[0][0][5][7]_i_252/O
+                         net (fo=1, unplaced)         0.000    15.744    app_mem/mem[0][0][5][7]_i_252_n_0
+                         MUXF7 (Prop_muxf7_I1_O)      0.247    15.991 r  app_mem/mem_reg[0][0][5][7]_i_125/O
+                         net (fo=1, unplaced)         0.000    15.991    app_mem/mem_reg[0][0][5][7]_i_125_n_0
+                         MUXF8 (Prop_muxf8_I0_O)      0.098    16.089 r  app_mem/mem_reg[0][0][5][7]_i_69/O
+                         net (fo=2, unplaced)         0.622    16.711    app_mem/mem_reg[0][0][5][7]_i_69_n_0
+                         LUT5 (Prop_lut5_I2_O)        0.319    17.030 r  app_mem/mem[0][0][5][7]_i_37/O
+                         net (fo=1, unplaced)         0.639    17.669    app_mem/app_rd_data[5][1]
+                         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.520    18.189 r  app_mem/mem_reg[0][0][5][7]_i_17/CO[3]
+                         net (fo=1, unplaced)         0.009    18.198    app_mem/mem_reg[0][0][5][7]_i_17_n_0
+                         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.256    18.454 r  app_mem/mem_reg[0][0][5][7]_i_14/O[2]
+                         net (fo=4, unplaced)         0.929    19.383    app_mem/mem[0][0][5][7]_i_30_0[2]
+                         LUT6 (Prop_lut6_I0_O)        0.301    19.684 f  app_mem/mem[213][1]_i_17/O
+                         net (fo=2, unplaced)         0.430    20.114    ctv_mem/mem[0][0][5][7]_i_13_0
+                         LUT6 (Prop_lut6_I1_O)        0.124    20.238 f  ctv_mem/mem[0][0][5][7]_i_20/O
+                         net (fo=16, unplaced)        0.719    20.957    ctv_mem/vtc_masked[5][0]
+                         LUT5 (Prop_lut5_I1_O)        0.124    21.081 r  ctv_mem/mem[0][0][5][7]_i_15/O
+                         net (fo=1, unplaced)         0.449    21.530    ctv_mem/mem[0][0][5][7]_i_15_n_0
+                         LUT6 (Prop_lut6_I1_O)        0.124    21.654 r  ctv_mem/mem[0][0][5][7]_i_10/O
+                         net (fo=18, unplaced)        0.506    22.160    ctv_mem/cnu/(null)[0].b0_in[6]
+                         LUT2 (Prop_lut2_I0_O)        0.119    22.279 r  ctv_mem/mem[0][0][7][7]_i_247/O
+                         net (fo=1, unplaced)         0.000    22.279    ctv_mem/mem[0][0][7][7]_i_247_n_0
+                         CARRY4 (Prop_carry4_DI[3]_CO[3])
+                                                      0.429    22.708 r  ctv_mem/mem_reg[0][0][7][7]_i_119/CO[3]
+                         net (fo=34, unplaced)        0.991    23.699    ctv_mem/mem_reg[0][0][7][7]_i_119_n_0
+                         LUT3 (Prop_lut3_I2_O)        0.124    23.823 f  ctv_mem/mem[0][0][7][0]_i_44/O
+                         net (fo=14, unplaced)        0.500    24.323    ctv_mem/cnu/(null)[0].a1_in__0[2]
+                         LUT6 (Prop_lut6_I4_O)        0.124    24.447 r  ctv_mem/mem[0][0][7][7]_i_480/O
+                         net (fo=1, unplaced)         0.639    25.086    ctv_mem/mem[0][0][7][7]_i_480_n_0
+                         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.520    25.606 r  ctv_mem/mem_reg[0][0][7][7]_i_320/CO[3]
+                         net (fo=7, unplaced)         0.953    26.559    ctv_mem/mem_reg[0][0][7][7]_i_320_n_0
+                         LUT6 (Prop_lut6_I4_O)        0.124    26.683 r  ctv_mem/mem[0][0][7][0]_i_47/O
+                         net (fo=1, unplaced)         0.000    26.683    ctv_mem/mem[0][0][7][0]_i_47_n_0
+                         MUXF7 (Prop_muxf7_I0_O)      0.241    26.924 r  ctv_mem/mem_reg[0][0][7][0]_i_24/O
+                         net (fo=5, unplaced)         0.933    27.857    ctv_mem/cnu/(null)[0].s2__0[2]
+                         LUT6 (Prop_lut6_I3_O)        0.298    28.155 r  ctv_mem/mem[0][0][7][7]_i_175/O
+                         net (fo=1, unplaced)         0.639    28.794    ctv_mem/mem[0][0][7][7]_i_175_n_0
+                         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.520    29.314 r  ctv_mem/mem_reg[0][0][7][7]_i_87/CO[3]
+                         net (fo=12, unplaced)        0.966    30.280    ctv_mem/mem_reg[0][0][7][7]_i_87_n_0
+                         LUT5 (Prop_lut5_I3_O)        0.124    30.404 r  ctv_mem/mem[0][0][7][0]_i_30/O
+                         net (fo=1, unplaced)         0.419    30.823    ctv_mem/mem[0][0][7][0]_i_30_n_0
+                         LUT5 (Prop_lut5_I4_O)        0.124    30.947 r  ctv_mem/mem[0][0][7][0]_i_7/O
+                         net (fo=2, unplaced)         0.460    31.407    ctv_mem/cnu/fsec_return[0]
+                         LUT6 (Prop_lut6_I5_O)        0.124    31.531 r  ctv_mem/mem[0][0][7][0]_i_11/O
+                         net (fo=1, unplaced)         0.000    31.531    ctv_mem/mem[0][0][7][0]_i_11_n_0
+                         CARRY4 (Prop_carry4_S[0]_O[3])
+                                                      0.608    32.139 r  ctv_mem/mem_reg[0][0][7][0]_i_2/O[3]
+                         net (fo=8, unplaced)         0.656    32.795    ctv_mem/mem_reg[0][0][7][0]_i_2_n_4
+                         LUT6 (Prop_lut6_I0_O)        0.307    33.102 r  ctv_mem/mem[0][0][2][3]_i_4/O
+                         net (fo=7, unplaced)         1.146    34.248    ctv_mem/mem_reg[0][0][7][0]_i_3_4
+                         LUT5 (Prop_lut5_I0_O)        0.124    34.372 f  ctv_mem/mem[0][0][2][7]_i_4/O
+                         net (fo=5, unplaced)         0.447    34.819    ctv_mem/mem[0][0][2][4]_i_3_0
+                         LUT5 (Prop_lut5_I2_O)        0.124    34.943 r  ctv_mem/mem[0][0][2][3]_i_5/O
+                         net (fo=16, unplaced)        0.503    35.446    app_mem/mem_reg[381][6]_i_15_0
+                         LUT6 (Prop_lut6_I3_O)        0.124    35.570 r  app_mem/mem[381][6]_i_33/O
+                         net (fo=1, unplaced)         0.000    35.570    app_mem/mem[381][6]_i_33_n_0
+                         CARRY4 (Prop_carry4_S[1]_O[3])
+                                                      0.643    36.213 f  app_mem/mem_reg[381][6]_i_15/O[3]
+                         net (fo=7, unplaced)         0.635    36.848    app_mem/mem_reg[381][6]_i_15_n_4
+                         LUT5 (Prop_lut5_I4_O)        0.307    37.155 f  app_mem/mem[381][6]_i_16/O
+                         net (fo=27, unplaced)        0.516    37.671    app_mem/mem[381][6]_i_16_n_0
+                         LUT6 (Prop_lut6_I3_O)        0.124    37.795 r  app_mem/mem[477][0]_i_8/O
+                         net (fo=65, unplaced)        0.538    38.333    app_mem/mem[477][0]_i_8_n_0
+                         LUT2 (Prop_lut2_I1_O)        0.124    38.457 r  app_mem/mem[476][0]_i_8/O
+                         net (fo=79, unplaced)        0.543    39.000    app_mem/mem[476][0]_i_8_n_0
+                         LUT6 (Prop_lut6_I0_O)        0.124    39.124 r  app_mem/mem[515][0]_i_6/O
+                         net (fo=1, unplaced)         0.449    39.573    app_mem/mem[515][0]_i_6_n_0
+                         LUT6 (Prop_lut6_I4_O)        0.124    39.697 r  app_mem/mem[515][0]_i_4/O
+                         net (fo=1, unplaced)         0.449    40.146    app_mem/mem[515][0]_i_4_n_0
+                         LUT6 (Prop_lut6_I2_O)        0.124    40.270 r  app_mem/mem[515][0]_i_3/O
+                         net (fo=1, unplaced)         0.449    40.719    app_mem/mem[515][0]_i_3_n_0
+                         LUT6 (Prop_lut6_I2_O)        0.124    40.843 r  app_mem/mem[515][0]_i_2/O
+                         net (fo=1, unplaced)         0.449    41.292    app_mem/mem[515][0]_i_2_n_0
+                         LUT5 (Prop_lut5_I2_O)        0.124    41.416 r  app_mem/mem[515][0]_i_1/O
+                         net (fo=1, unplaced)         0.000    41.416    app_mem/mem[515][0]_i_1_n_0
+                         FDRE                                         r  app_mem/mem_reg[515][0]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        5.000     5.000 r  
+                                                      0.000     5.000 r  clk (IN)
+                         net (fo=21409, unset)        0.924     5.924    app_mem/clk
+                         FDRE                                         r  app_mem/mem_reg[515][0]/C
+                         clock pessimism              0.000     5.924    
+                         clock uncertainty           -0.035     5.889    
+                         FDRE (Setup_fdre_C_D)        0.077     5.966    app_mem/mem_reg[515][0]
+  -------------------------------------------------------------------
+                         required time                          5.966    
+                         arrival time                         -41.416    
+  -------------------------------------------------------------------
+                         slack                                -35.450    
+
+Slack (VIOLATED) :        -34.884ns  (required time - arrival time)
+  Source:                 cn_cnt_reg[2]/C
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            app_mem/mem_reg[129][3]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (clk rise@5.000ns - clk rise@0.000ns)
+  Data Path Delay:        39.877ns  (logic 14.191ns (35.587%)  route 25.686ns (64.413%))
+  Logic Levels:           53  (CARRY4=14 LUT2=2 LUT3=4 LUT4=3 LUT5=9 LUT6=17 MUXF7=2 MUXF8=2)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 5.924 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=21409, unset)        0.973     0.973    clk
+                         FDCE                                         r  cn_cnt_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+                         FDCE (Prop_fdce_C_Q)         0.518     1.491 r  cn_cnt_reg[2]/Q
+                         net (fo=27, unplaced)        0.733     2.224    app_mem/mem_reg[13][7]_i_48_1
+                         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.808     3.032 r  app_mem/mem_reg[387][7]_i_44/CO[3]
+                         net (fo=1, unplaced)         0.009     3.041    app_mem/mem_reg[387][7]_i_44_n_0
+                         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.256     3.297 r  app_mem/mem_reg[387][7]_i_34/O[2]
+                         net (fo=13, unplaced)        0.955     4.252    app_mem_n_689
+                         LUT3 (Prop_lut3_I0_O)        0.301     4.553 r  mem[387][7]_i_87/O
+                         net (fo=1, unplaced)         0.000     4.553    mem[387][7]_i_87_n_0
+                         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.376     4.929 r  mem_reg[387][7]_i_69/CO[3]
+                         net (fo=1, unplaced)         0.009     4.938    mem_reg[387][7]_i_69_n_0
+                         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.337     5.275 r  mem_reg[387][7]_i_48/O[1]
+                         net (fo=3, unplaced)         0.629     5.904    mem_reg[387][7]_i_48_n_6
+                         LUT4 (Prop_lut4_I1_O)        0.306     6.210 r  mem[387][7]_i_83/O
+                         net (fo=1, unplaced)         0.000     6.210    mem[387][7]_i_83_n_0
+                         CARRY4 (Prop_carry4_S[2]_CO[3])
+                                                      0.380     6.590 r  mem_reg[387][7]_i_50/CO[3]
+                         net (fo=1, unplaced)         0.000     6.590    mem_reg[387][7]_i_50_n_0
+                         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.281     6.871 f  mem_reg[387][7]_i_36/CO[0]
+                         net (fo=4, unplaced)         0.335     7.206    app_mem/CO[0]
+                         LUT5 (Prop_lut5_I1_O)        0.367     7.573 r  app_mem/mem[387][7]_i_37/O
+                         net (fo=9, unplaced)         0.490     8.063    app_mem_n_691
+                         LUT3 (Prop_lut3_I2_O)        0.124     8.187 r  mem[173][7]_i_41/O
+                         net (fo=64, unplaced)        0.537     8.724    m_base_w[3]
+                         LUT4 (Prop_lut4_I0_O)        0.124     8.848 r  mem[132][7]_i_55/O
+                         net (fo=1, unplaced)         0.902     9.750    shift_val[5][2]
+                         LUT6 (Prop_lut6_I0_O)        0.124     9.874 f  mem[132][7]_i_47/O
+                         net (fo=2, unplaced)         0.430    10.304    mem[132][7]_i_47_n_0
+                         LUT4 (Prop_lut4_I0_O)        0.124    10.428 r  mem[189][7]_i_40/O
+                         net (fo=3, unplaced)         0.920    11.348    mem[189][7]_i_40_n_0
+                         LUT5 (Prop_lut5_I0_O)        0.124    11.472 r  mem[132][7]_i_46/O
+                         net (fo=4, unplaced)         0.473    11.945    mem[132][7]_i_46_n_0
+                         LUT6 (Prop_lut6_I5_O)        0.124    12.069 r  mem[132][7]_i_35/O
+                         net (fo=1, unplaced)         0.000    12.069    mem[132][7]_i_35_n_0
+                         CARRY4 (Prop_carry4_S[1]_O[3])
+                                                      0.643    12.712 r  mem_reg[132][7]_i_21/O[3]
+                         net (fo=10, unplaced)        0.661    13.373    shifter/addr05_out[3]
+                         LUT3 (Prop_lut3_I0_O)        0.307    13.680 r  mem[0][0][5][7]_i_843/O
+                         net (fo=127, unplaced)       0.745    14.425    app_mem/mem[0][0][5][7]_i_174_0
+                         MUXF8 (Prop_muxf8_S_O)       0.283    14.708 r  app_mem/mem_reg[0][0][5][7]_i_634/O
+                         net (fo=1, unplaced)         0.717    15.425    app_mem/mem_reg[0][0][5][7]_i_634_n_0
+                         LUT6 (Prop_lut6_I0_O)        0.319    15.744 r  app_mem/mem[0][0][5][7]_i_252/O
+                         net (fo=1, unplaced)         0.000    15.744    app_mem/mem[0][0][5][7]_i_252_n_0
+                         MUXF7 (Prop_muxf7_I1_O)      0.247    15.991 r  app_mem/mem_reg[0][0][5][7]_i_125/O
+                         net (fo=1, unplaced)         0.000    15.991    app_mem/mem_reg[0][0][5][7]_i_125_n_0
+                         MUXF8 (Prop_muxf8_I0_O)      0.098    16.089 r  app_mem/mem_reg[0][0][5][7]_i_69/O
+                         net (fo=2, unplaced)         0.622    16.711    app_mem/mem_reg[0][0][5][7]_i_69_n_0
+                         LUT5 (Prop_lut5_I2_O)        0.319    17.030 r  app_mem/mem[0][0][5][7]_i_37/O
+                         net (fo=1, unplaced)         0.639    17.669    app_mem/app_rd_data[5][1]
+                         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.520    18.189 r  app_mem/mem_reg[0][0][5][7]_i_17/CO[3]
+                         net (fo=1, unplaced)         0.009    18.198    app_mem/mem_reg[0][0][5][7]_i_17_n_0
+                         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.256    18.454 r  app_mem/mem_reg[0][0][5][7]_i_14/O[2]
+                         net (fo=4, unplaced)         0.929    19.383    app_mem/mem[0][0][5][7]_i_30_0[2]
+                         LUT6 (Prop_lut6_I0_O)        0.301    19.684 f  app_mem/mem[213][1]_i_17/O
+                         net (fo=2, unplaced)         0.430    20.114    ctv_mem/mem[0][0][5][7]_i_13_0
+                         LUT6 (Prop_lut6_I1_O)        0.124    20.238 f  ctv_mem/mem[0][0][5][7]_i_20/O
+                         net (fo=16, unplaced)        0.719    20.957    ctv_mem/vtc_masked[5][0]
+                         LUT5 (Prop_lut5_I1_O)        0.124    21.081 r  ctv_mem/mem[0][0][5][7]_i_15/O
+                         net (fo=1, unplaced)         0.449    21.530    ctv_mem/mem[0][0][5][7]_i_15_n_0
+                         LUT6 (Prop_lut6_I1_O)        0.124    21.654 r  ctv_mem/mem[0][0][5][7]_i_10/O
+                         net (fo=18, unplaced)        0.506    22.160    ctv_mem/cnu/(null)[0].b0_in[6]
+                         LUT2 (Prop_lut2_I0_O)        0.119    22.279 r  ctv_mem/mem[0][0][7][7]_i_247/O
+                         net (fo=1, unplaced)         0.000    22.279    ctv_mem/mem[0][0][7][7]_i_247_n_0
+                         CARRY4 (Prop_carry4_DI[3]_CO[3])
+                                                      0.429    22.708 r  ctv_mem/mem_reg[0][0][7][7]_i_119/CO[3]
+                         net (fo=34, unplaced)        0.991    23.699    ctv_mem/mem_reg[0][0][7][7]_i_119_n_0
+                         LUT3 (Prop_lut3_I2_O)        0.124    23.823 f  ctv_mem/mem[0][0][7][0]_i_44/O
+                         net (fo=14, unplaced)        0.500    24.323    ctv_mem/cnu/(null)[0].a1_in__0[2]
+                         LUT6 (Prop_lut6_I4_O)        0.124    24.447 r  ctv_mem/mem[0][0][7][7]_i_480/O
+                         net (fo=1, unplaced)         0.639    25.086    ctv_mem/mem[0][0][7][7]_i_480_n_0
+                         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.520    25.606 r  ctv_mem/mem_reg[0][0][7][7]_i_320/CO[3]
+                         net (fo=7, unplaced)         0.953    26.559    ctv_mem/mem_reg[0][0][7][7]_i_320_n_0
+                         LUT6 (Prop_lut6_I4_O)        0.124    26.683 r  ctv_mem/mem[0][0][7][0]_i_47/O
+                         net (fo=1, unplaced)         0.000    26.683    ctv_mem/mem[0][0][7][0]_i_47_n_0
+                         MUXF7 (Prop_muxf7_I0_O)      0.241    26.924 r  ctv_mem/mem_reg[0][0][7][0]_i_24/O
+                         net (fo=5, unplaced)         0.933    27.857    ctv_mem/cnu/(null)[0].s2__0[2]
+                         LUT6 (Prop_lut6_I3_O)        0.298    28.155 r  ctv_mem/mem[0][0][7][7]_i_175/O
+                         net (fo=1, unplaced)         0.639    28.794    ctv_mem/mem[0][0][7][7]_i_175_n_0
+                         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.520    29.314 r  ctv_mem/mem_reg[0][0][7][7]_i_87/CO[3]
+                         net (fo=12, unplaced)        0.966    30.280    ctv_mem/mem_reg[0][0][7][7]_i_87_n_0
+                         LUT5 (Prop_lut5_I3_O)        0.124    30.404 r  ctv_mem/mem[0][0][7][0]_i_30/O
+                         net (fo=1, unplaced)         0.419    30.823    ctv_mem/mem[0][0][7][0]_i_30_n_0
+                         LUT5 (Prop_lut5_I4_O)        0.124    30.947 r  ctv_mem/mem[0][0][7][0]_i_7/O
+                         net (fo=2, unplaced)         0.460    31.407    ctv_mem/cnu/fsec_return[0]
+                         LUT6 (Prop_lut6_I5_O)        0.124    31.531 r  ctv_mem/mem[0][0][7][0]_i_11/O
+                         net (fo=1, unplaced)         0.000    31.531    ctv_mem/mem[0][0][7][0]_i_11_n_0
+                         CARRY4 (Prop_carry4_S[0]_O[3])
+                                                      0.608    32.139 r  ctv_mem/mem_reg[0][0][7][0]_i_2/O[3]
+                         net (fo=8, unplaced)         0.656    32.795    ctv_mem/mem_reg[0][0][7][0]_i_2_n_4
+                         LUT6 (Prop_lut6_I0_O)        0.307    33.102 r  ctv_mem/mem[0][0][2][3]_i_4/O
+                         net (fo=7, unplaced)         1.146    34.248    ctv_mem/mem_reg[0][0][7][0]_i_3_4
+                         LUT5 (Prop_lut5_I0_O)        0.124    34.372 f  ctv_mem/mem[0][0][2][7]_i_4/O
+                         net (fo=5, unplaced)         0.447    34.819    ctv_mem/mem[0][0][2][4]_i_3_0
+                         LUT5 (Prop_lut5_I2_O)        0.124    34.943 r  ctv_mem/mem[0][0][2][3]_i_5/O
+                         net (fo=16, unplaced)        0.503    35.446    app_mem/mem_reg[381][6]_i_15_0
+                         LUT6 (Prop_lut6_I3_O)        0.124    35.570 r  app_mem/mem[381][6]_i_33/O
+                         net (fo=1, unplaced)         0.000    35.570    app_mem/mem[381][6]_i_33_n_0
+                         CARRY4 (Prop_carry4_S[1]_O[3])
+                                                      0.643    36.213 r  app_mem/mem_reg[381][6]_i_15/O[3]
+                         net (fo=7, unplaced)         0.635    36.848    app_mem/mem_reg[381][6]_i_15_n_4
+                         LUT5 (Prop_lut5_I4_O)        0.307    37.155 r  app_mem/mem[381][6]_i_16/O
+                         net (fo=27, unplaced)        0.516    37.671    app_mem/mem[381][6]_i_16_n_0
+                         LUT6 (Prop_lut6_I3_O)        0.124    37.795 r  app_mem/mem[178][3]_i_9/O
+                         net (fo=97, unplaced)        0.548    38.343    app_mem/mem[178][3]_i_9_n_0
+                         LUT2 (Prop_lut2_I1_O)        0.124    38.467 r  app_mem/mem[383][3]_i_9/O
+                         net (fo=71, unplaced)        0.540    39.007    app_mem/mem[383][3]_i_9_n_0
+                         LUT6 (Prop_lut6_I0_O)        0.124    39.131 r  app_mem/mem[129][3]_i_8/O
+                         net (fo=1, unplaced)         0.449    39.580    app_mem/mem[129][3]_i_8_n_0
+                         LUT6 (Prop_lut6_I4_O)        0.124    39.704 f  app_mem/mem[129][3]_i_6/O
+                         net (fo=1, unplaced)         0.449    40.153    app_mem/mem[129][3]_i_6_n_0
+                         LUT6 (Prop_lut6_I1_O)        0.124    40.277 f  app_mem/mem[129][3]_i_3/O
+                         net (fo=1, unplaced)         0.449    40.726    app_mem/mem[129][3]_i_3_n_0
+                         LUT6 (Prop_lut6_I4_O)        0.124    40.850 r  app_mem/mem[129][3]_i_1/O
+                         net (fo=1, unplaced)         0.000    40.850    app_mem/mem[129][3]_i_1_n_0
+                         FDRE                                         r  app_mem/mem_reg[129][3]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        5.000     5.000 r  
+                                                      0.000     5.000 r  clk (IN)
+                         net (fo=21409, unset)        0.924     5.924    app_mem/clk
+                         FDRE                                         r  app_mem/mem_reg[129][3]/C
+                         clock pessimism              0.000     5.924    
+                         clock uncertainty           -0.035     5.889    
+                         FDRE (Setup_fdre_C_D)        0.077     5.966    app_mem/mem_reg[129][3]
+  -------------------------------------------------------------------
+                         required time                          5.966    
+                         arrival time                         -40.850    
+  -------------------------------------------------------------------
+                         slack                                -34.884    
+
+Slack (VIOLATED) :        -34.884ns  (required time - arrival time)
+  Source:                 cn_cnt_reg[2]/C
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            app_mem/mem_reg[132][3]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (clk rise@5.000ns - clk rise@0.000ns)
+  Data Path Delay:        39.877ns  (logic 14.191ns (35.587%)  route 25.686ns (64.413%))
+  Logic Levels:           53  (CARRY4=14 LUT2=2 LUT3=4 LUT4=3 LUT5=9 LUT6=17 MUXF7=2 MUXF8=2)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 5.924 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=21409, unset)        0.973     0.973    clk
+                         FDCE                                         r  cn_cnt_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+                         FDCE (Prop_fdce_C_Q)         0.518     1.491 r  cn_cnt_reg[2]/Q
+                         net (fo=27, unplaced)        0.733     2.224    app_mem/mem_reg[13][7]_i_48_1
+                         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.808     3.032 r  app_mem/mem_reg[387][7]_i_44/CO[3]
+                         net (fo=1, unplaced)         0.009     3.041    app_mem/mem_reg[387][7]_i_44_n_0
+                         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.256     3.297 r  app_mem/mem_reg[387][7]_i_34/O[2]
+                         net (fo=13, unplaced)        0.955     4.252    app_mem_n_689
+                         LUT3 (Prop_lut3_I0_O)        0.301     4.553 r  mem[387][7]_i_87/O
+                         net (fo=1, unplaced)         0.000     4.553    mem[387][7]_i_87_n_0
+                         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.376     4.929 r  mem_reg[387][7]_i_69/CO[3]
+                         net (fo=1, unplaced)         0.009     4.938    mem_reg[387][7]_i_69_n_0
+                         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.337     5.275 r  mem_reg[387][7]_i_48/O[1]
+                         net (fo=3, unplaced)         0.629     5.904    mem_reg[387][7]_i_48_n_6
+                         LUT4 (Prop_lut4_I1_O)        0.306     6.210 r  mem[387][7]_i_83/O
+                         net (fo=1, unplaced)         0.000     6.210    mem[387][7]_i_83_n_0
+                         CARRY4 (Prop_carry4_S[2]_CO[3])
+                                                      0.380     6.590 r  mem_reg[387][7]_i_50/CO[3]
+                         net (fo=1, unplaced)         0.000     6.590    mem_reg[387][7]_i_50_n_0
+                         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.281     6.871 f  mem_reg[387][7]_i_36/CO[0]
+                         net (fo=4, unplaced)         0.335     7.206    app_mem/CO[0]
+                         LUT5 (Prop_lut5_I1_O)        0.367     7.573 r  app_mem/mem[387][7]_i_37/O
+                         net (fo=9, unplaced)         0.490     8.063    app_mem_n_691
+                         LUT3 (Prop_lut3_I2_O)        0.124     8.187 r  mem[173][7]_i_41/O
+                         net (fo=64, unplaced)        0.537     8.724    m_base_w[3]
+                         LUT4 (Prop_lut4_I0_O)        0.124     8.848 r  mem[132][7]_i_55/O
+                         net (fo=1, unplaced)         0.902     9.750    shift_val[5][2]
+                         LUT6 (Prop_lut6_I0_O)        0.124     9.874 f  mem[132][7]_i_47/O
+                         net (fo=2, unplaced)         0.430    10.304    mem[132][7]_i_47_n_0
+                         LUT4 (Prop_lut4_I0_O)        0.124    10.428 r  mem[189][7]_i_40/O
+                         net (fo=3, unplaced)         0.920    11.348    mem[189][7]_i_40_n_0
+                         LUT5 (Prop_lut5_I0_O)        0.124    11.472 r  mem[132][7]_i_46/O
+                         net (fo=4, unplaced)         0.473    11.945    mem[132][7]_i_46_n_0
+                         LUT6 (Prop_lut6_I5_O)        0.124    12.069 r  mem[132][7]_i_35/O
+                         net (fo=1, unplaced)         0.000    12.069    mem[132][7]_i_35_n_0
+                         CARRY4 (Prop_carry4_S[1]_O[3])
+                                                      0.643    12.712 r  mem_reg[132][7]_i_21/O[3]
+                         net (fo=10, unplaced)        0.661    13.373    shifter/addr05_out[3]
+                         LUT3 (Prop_lut3_I0_O)        0.307    13.680 r  mem[0][0][5][7]_i_843/O
+                         net (fo=127, unplaced)       0.745    14.425    app_mem/mem[0][0][5][7]_i_174_0
+                         MUXF8 (Prop_muxf8_S_O)       0.283    14.708 r  app_mem/mem_reg[0][0][5][7]_i_634/O
+                         net (fo=1, unplaced)         0.717    15.425    app_mem/mem_reg[0][0][5][7]_i_634_n_0
+                         LUT6 (Prop_lut6_I0_O)        0.319    15.744 r  app_mem/mem[0][0][5][7]_i_252/O
+                         net (fo=1, unplaced)         0.000    15.744    app_mem/mem[0][0][5][7]_i_252_n_0
+                         MUXF7 (Prop_muxf7_I1_O)      0.247    15.991 r  app_mem/mem_reg[0][0][5][7]_i_125/O
+                         net (fo=1, unplaced)         0.000    15.991    app_mem/mem_reg[0][0][5][7]_i_125_n_0
+                         MUXF8 (Prop_muxf8_I0_O)      0.098    16.089 r  app_mem/mem_reg[0][0][5][7]_i_69/O
+                         net (fo=2, unplaced)         0.622    16.711    app_mem/mem_reg[0][0][5][7]_i_69_n_0
+                         LUT5 (Prop_lut5_I2_O)        0.319    17.030 r  app_mem/mem[0][0][5][7]_i_37/O
+                         net (fo=1, unplaced)         0.639    17.669    app_mem/app_rd_data[5][1]
+                         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.520    18.189 r  app_mem/mem_reg[0][0][5][7]_i_17/CO[3]
+                         net (fo=1, unplaced)         0.009    18.198    app_mem/mem_reg[0][0][5][7]_i_17_n_0
+                         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.256    18.454 r  app_mem/mem_reg[0][0][5][7]_i_14/O[2]
+                         net (fo=4, unplaced)         0.929    19.383    app_mem/mem[0][0][5][7]_i_30_0[2]
+                         LUT6 (Prop_lut6_I0_O)        0.301    19.684 f  app_mem/mem[213][1]_i_17/O
+                         net (fo=2, unplaced)         0.430    20.114    ctv_mem/mem[0][0][5][7]_i_13_0
+                         LUT6 (Prop_lut6_I1_O)        0.124    20.238 f  ctv_mem/mem[0][0][5][7]_i_20/O
+                         net (fo=16, unplaced)        0.719    20.957    ctv_mem/vtc_masked[5][0]
+                         LUT5 (Prop_lut5_I1_O)        0.124    21.081 r  ctv_mem/mem[0][0][5][7]_i_15/O
+                         net (fo=1, unplaced)         0.449    21.530    ctv_mem/mem[0][0][5][7]_i_15_n_0
+                         LUT6 (Prop_lut6_I1_O)        0.124    21.654 r  ctv_mem/mem[0][0][5][7]_i_10/O
+                         net (fo=18, unplaced)        0.506    22.160    ctv_mem/cnu/(null)[0].b0_in[6]
+                         LUT2 (Prop_lut2_I0_O)        0.119    22.279 r  ctv_mem/mem[0][0][7][7]_i_247/O
+                         net (fo=1, unplaced)         0.000    22.279    ctv_mem/mem[0][0][7][7]_i_247_n_0
+                         CARRY4 (Prop_carry4_DI[3]_CO[3])
+                                                      0.429    22.708 r  ctv_mem/mem_reg[0][0][7][7]_i_119/CO[3]
+                         net (fo=34, unplaced)        0.991    23.699    ctv_mem/mem_reg[0][0][7][7]_i_119_n_0
+                         LUT3 (Prop_lut3_I2_O)        0.124    23.823 f  ctv_mem/mem[0][0][7][0]_i_44/O
+                         net (fo=14, unplaced)        0.500    24.323    ctv_mem/cnu/(null)[0].a1_in__0[2]
+                         LUT6 (Prop_lut6_I4_O)        0.124    24.447 r  ctv_mem/mem[0][0][7][7]_i_480/O
+                         net (fo=1, unplaced)         0.639    25.086    ctv_mem/mem[0][0][7][7]_i_480_n_0
+                         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.520    25.606 r  ctv_mem/mem_reg[0][0][7][7]_i_320/CO[3]
+                         net (fo=7, unplaced)         0.953    26.559    ctv_mem/mem_reg[0][0][7][7]_i_320_n_0
+                         LUT6 (Prop_lut6_I4_O)        0.124    26.683 r  ctv_mem/mem[0][0][7][0]_i_47/O
+                         net (fo=1, unplaced)         0.000    26.683    ctv_mem/mem[0][0][7][0]_i_47_n_0
+                         MUXF7 (Prop_muxf7_I0_O)      0.241    26.924 r  ctv_mem/mem_reg[0][0][7][0]_i_24/O
+                         net (fo=5, unplaced)         0.933    27.857    ctv_mem/cnu/(null)[0].s2__0[2]
+                         LUT6 (Prop_lut6_I3_O)        0.298    28.155 r  ctv_mem/mem[0][0][7][7]_i_175/O
+                         net (fo=1, unplaced)         0.639    28.794    ctv_mem/mem[0][0][7][7]_i_175_n_0
+                         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.520    29.314 r  ctv_mem/mem_reg[0][0][7][7]_i_87/CO[3]
+                         net (fo=12, unplaced)        0.966    30.280    ctv_mem/mem_reg[0][0][7][7]_i_87_n_0
+                         LUT5 (Prop_lut5_I3_O)        0.124    30.404 r  ctv_mem/mem[0][0][7][0]_i_30/O
+                         net (fo=1, unplaced)         0.419    30.823    ctv_mem/mem[0][0][7][0]_i_30_n_0
+                         LUT5 (Prop_lut5_I4_O)        0.124    30.947 r  ctv_mem/mem[0][0][7][0]_i_7/O
+                         net (fo=2, unplaced)         0.460    31.407    ctv_mem/cnu/fsec_return[0]
+                         LUT6 (Prop_lut6_I5_O)        0.124    31.531 r  ctv_mem/mem[0][0][7][0]_i_11/O
+                         net (fo=1, unplaced)         0.000    31.531    ctv_mem/mem[0][0][7][0]_i_11_n_0
+                         CARRY4 (Prop_carry4_S[0]_O[3])
+                                                      0.608    32.139 r  ctv_mem/mem_reg[0][0][7][0]_i_2/O[3]
+                         net (fo=8, unplaced)         0.656    32.795    ctv_mem/mem_reg[0][0][7][0]_i_2_n_4
+                         LUT6 (Prop_lut6_I0_O)        0.307    33.102 r  ctv_mem/mem[0][0][2][3]_i_4/O
+                         net (fo=7, unplaced)         1.146    34.248    ctv_mem/mem_reg[0][0][7][0]_i_3_4
+                         LUT5 (Prop_lut5_I0_O)        0.124    34.372 f  ctv_mem/mem[0][0][2][7]_i_4/O
+                         net (fo=5, unplaced)         0.447    34.819    ctv_mem/mem[0][0][2][4]_i_3_0
+                         LUT5 (Prop_lut5_I2_O)        0.124    34.943 r  ctv_mem/mem[0][0][2][3]_i_5/O
+                         net (fo=16, unplaced)        0.503    35.446    app_mem/mem_reg[381][6]_i_15_0
+                         LUT6 (Prop_lut6_I3_O)        0.124    35.570 r  app_mem/mem[381][6]_i_33/O
+                         net (fo=1, unplaced)         0.000    35.570    app_mem/mem[381][6]_i_33_n_0
+                         CARRY4 (Prop_carry4_S[1]_O[3])
+                                                      0.643    36.213 r  app_mem/mem_reg[381][6]_i_15/O[3]
+                         net (fo=7, unplaced)         0.635    36.848    app_mem/mem_reg[381][6]_i_15_n_4
+                         LUT5 (Prop_lut5_I4_O)        0.307    37.155 r  app_mem/mem[381][6]_i_16/O
+                         net (fo=27, unplaced)        0.516    37.671    app_mem/mem[381][6]_i_16_n_0
+                         LUT6 (Prop_lut6_I3_O)        0.124    37.795 r  app_mem/mem[178][3]_i_9/O
+                         net (fo=97, unplaced)        0.548    38.343    app_mem/mem[178][3]_i_9_n_0
+                         LUT2 (Prop_lut2_I1_O)        0.124    38.467 r  app_mem/mem[383][3]_i_9/O
+                         net (fo=71, unplaced)        0.540    39.007    app_mem/mem[383][3]_i_9_n_0
+                         LUT6 (Prop_lut6_I0_O)        0.124    39.131 r  app_mem/mem[132][3]_i_7/O
+                         net (fo=1, unplaced)         0.449    39.580    app_mem/mem[132][3]_i_7_n_0
+                         LUT6 (Prop_lut6_I4_O)        0.124    39.704 r  app_mem/mem[132][3]_i_5/O
+                         net (fo=1, unplaced)         0.449    40.153    app_mem/mem[132][3]_i_5_n_0
+                         LUT6 (Prop_lut6_I1_O)        0.124    40.277 r  app_mem/mem[132][3]_i_2/O
+                         net (fo=1, unplaced)         0.449    40.726    app_mem/mem[132][3]_i_2_n_0
+                         LUT6 (Prop_lut6_I4_O)        0.124    40.850 r  app_mem/mem[132][3]_i_1/O
+                         net (fo=1, unplaced)         0.000    40.850    app_mem/mem[132][3]_i_1_n_0
+                         FDRE                                         r  app_mem/mem_reg[132][3]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        5.000     5.000 r  
+                                                      0.000     5.000 r  clk (IN)
+                         net (fo=21409, unset)        0.924     5.924    app_mem/clk
+                         FDRE                                         r  app_mem/mem_reg[132][3]/C
+                         clock pessimism              0.000     5.924    
+                         clock uncertainty           -0.035     5.889    
+                         FDRE (Setup_fdre_C_D)        0.077     5.966    app_mem/mem_reg[132][3]
+  -------------------------------------------------------------------
+                         required time                          5.966    
+                         arrival time                         -40.850    
+  -------------------------------------------------------------------
+                         slack                                -34.884    
+
+Slack (VIOLATED) :        -34.884ns  (required time - arrival time)
+  Source:                 cn_cnt_reg[2]/C
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            app_mem/mem_reg[135][3]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (clk rise@5.000ns - clk rise@0.000ns)
+  Data Path Delay:        39.877ns  (logic 14.191ns (35.587%)  route 25.686ns (64.413%))
+  Logic Levels:           53  (CARRY4=14 LUT2=2 LUT3=4 LUT4=3 LUT5=9 LUT6=17 MUXF7=2 MUXF8=2)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 5.924 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=21409, unset)        0.973     0.973    clk
+                         FDCE                                         r  cn_cnt_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+                         FDCE (Prop_fdce_C_Q)         0.518     1.491 r  cn_cnt_reg[2]/Q
+                         net (fo=27, unplaced)        0.733     2.224    app_mem/mem_reg[13][7]_i_48_1
+                         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.808     3.032 r  app_mem/mem_reg[387][7]_i_44/CO[3]
+                         net (fo=1, unplaced)         0.009     3.041    app_mem/mem_reg[387][7]_i_44_n_0
+                         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.256     3.297 r  app_mem/mem_reg[387][7]_i_34/O[2]
+                         net (fo=13, unplaced)        0.955     4.252    app_mem_n_689
+                         LUT3 (Prop_lut3_I0_O)        0.301     4.553 r  mem[387][7]_i_87/O
+                         net (fo=1, unplaced)         0.000     4.553    mem[387][7]_i_87_n_0
+                         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.376     4.929 r  mem_reg[387][7]_i_69/CO[3]
+                         net (fo=1, unplaced)         0.009     4.938    mem_reg[387][7]_i_69_n_0
+                         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.337     5.275 r  mem_reg[387][7]_i_48/O[1]
+                         net (fo=3, unplaced)         0.629     5.904    mem_reg[387][7]_i_48_n_6
+                         LUT4 (Prop_lut4_I1_O)        0.306     6.210 r  mem[387][7]_i_83/O
+                         net (fo=1, unplaced)         0.000     6.210    mem[387][7]_i_83_n_0
+                         CARRY4 (Prop_carry4_S[2]_CO[3])
+                                                      0.380     6.590 r  mem_reg[387][7]_i_50/CO[3]
+                         net (fo=1, unplaced)         0.000     6.590    mem_reg[387][7]_i_50_n_0
+                         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.281     6.871 f  mem_reg[387][7]_i_36/CO[0]
+                         net (fo=4, unplaced)         0.335     7.206    app_mem/CO[0]
+                         LUT5 (Prop_lut5_I1_O)        0.367     7.573 r  app_mem/mem[387][7]_i_37/O
+                         net (fo=9, unplaced)         0.490     8.063    app_mem_n_691
+                         LUT3 (Prop_lut3_I2_O)        0.124     8.187 r  mem[173][7]_i_41/O
+                         net (fo=64, unplaced)        0.537     8.724    m_base_w[3]
+                         LUT4 (Prop_lut4_I0_O)        0.124     8.848 r  mem[132][7]_i_55/O
+                         net (fo=1, unplaced)         0.902     9.750    shift_val[5][2]
+                         LUT6 (Prop_lut6_I0_O)        0.124     9.874 f  mem[132][7]_i_47/O
+                         net (fo=2, unplaced)         0.430    10.304    mem[132][7]_i_47_n_0
+                         LUT4 (Prop_lut4_I0_O)        0.124    10.428 r  mem[189][7]_i_40/O
+                         net (fo=3, unplaced)         0.920    11.348    mem[189][7]_i_40_n_0
+                         LUT5 (Prop_lut5_I0_O)        0.124    11.472 r  mem[132][7]_i_46/O
+                         net (fo=4, unplaced)         0.473    11.945    mem[132][7]_i_46_n_0
+                         LUT6 (Prop_lut6_I5_O)        0.124    12.069 r  mem[132][7]_i_35/O
+                         net (fo=1, unplaced)         0.000    12.069    mem[132][7]_i_35_n_0
+                         CARRY4 (Prop_carry4_S[1]_O[3])
+                                                      0.643    12.712 r  mem_reg[132][7]_i_21/O[3]
+                         net (fo=10, unplaced)        0.661    13.373    shifter/addr05_out[3]
+                         LUT3 (Prop_lut3_I0_O)        0.307    13.680 r  mem[0][0][5][7]_i_843/O
+                         net (fo=127, unplaced)       0.745    14.425    app_mem/mem[0][0][5][7]_i_174_0
+                         MUXF8 (Prop_muxf8_S_O)       0.283    14.708 r  app_mem/mem_reg[0][0][5][7]_i_634/O
+                         net (fo=1, unplaced)         0.717    15.425    app_mem/mem_reg[0][0][5][7]_i_634_n_0
+                         LUT6 (Prop_lut6_I0_O)        0.319    15.744 r  app_mem/mem[0][0][5][7]_i_252/O
+                         net (fo=1, unplaced)         0.000    15.744    app_mem/mem[0][0][5][7]_i_252_n_0
+                         MUXF7 (Prop_muxf7_I1_O)      0.247    15.991 r  app_mem/mem_reg[0][0][5][7]_i_125/O
+                         net (fo=1, unplaced)         0.000    15.991    app_mem/mem_reg[0][0][5][7]_i_125_n_0
+                         MUXF8 (Prop_muxf8_I0_O)      0.098    16.089 r  app_mem/mem_reg[0][0][5][7]_i_69/O
+                         net (fo=2, unplaced)         0.622    16.711    app_mem/mem_reg[0][0][5][7]_i_69_n_0
+                         LUT5 (Prop_lut5_I2_O)        0.319    17.030 r  app_mem/mem[0][0][5][7]_i_37/O
+                         net (fo=1, unplaced)         0.639    17.669    app_mem/app_rd_data[5][1]
+                         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.520    18.189 r  app_mem/mem_reg[0][0][5][7]_i_17/CO[3]
+                         net (fo=1, unplaced)         0.009    18.198    app_mem/mem_reg[0][0][5][7]_i_17_n_0
+                         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.256    18.454 r  app_mem/mem_reg[0][0][5][7]_i_14/O[2]
+                         net (fo=4, unplaced)         0.929    19.383    app_mem/mem[0][0][5][7]_i_30_0[2]
+                         LUT6 (Prop_lut6_I0_O)        0.301    19.684 f  app_mem/mem[213][1]_i_17/O
+                         net (fo=2, unplaced)         0.430    20.114    ctv_mem/mem[0][0][5][7]_i_13_0
+                         LUT6 (Prop_lut6_I1_O)        0.124    20.238 f  ctv_mem/mem[0][0][5][7]_i_20/O
+                         net (fo=16, unplaced)        0.719    20.957    ctv_mem/vtc_masked[5][0]
+                         LUT5 (Prop_lut5_I1_O)        0.124    21.081 r  ctv_mem/mem[0][0][5][7]_i_15/O
+                         net (fo=1, unplaced)         0.449    21.530    ctv_mem/mem[0][0][5][7]_i_15_n_0
+                         LUT6 (Prop_lut6_I1_O)        0.124    21.654 r  ctv_mem/mem[0][0][5][7]_i_10/O
+                         net (fo=18, unplaced)        0.506    22.160    ctv_mem/cnu/(null)[0].b0_in[6]
+                         LUT2 (Prop_lut2_I0_O)        0.119    22.279 r  ctv_mem/mem[0][0][7][7]_i_247/O
+                         net (fo=1, unplaced)         0.000    22.279    ctv_mem/mem[0][0][7][7]_i_247_n_0
+                         CARRY4 (Prop_carry4_DI[3]_CO[3])
+                                                      0.429    22.708 r  ctv_mem/mem_reg[0][0][7][7]_i_119/CO[3]
+                         net (fo=34, unplaced)        0.991    23.699    ctv_mem/mem_reg[0][0][7][7]_i_119_n_0
+                         LUT3 (Prop_lut3_I2_O)        0.124    23.823 f  ctv_mem/mem[0][0][7][0]_i_44/O
+                         net (fo=14, unplaced)        0.500    24.323    ctv_mem/cnu/(null)[0].a1_in__0[2]
+                         LUT6 (Prop_lut6_I4_O)        0.124    24.447 r  ctv_mem/mem[0][0][7][7]_i_480/O
+                         net (fo=1, unplaced)         0.639    25.086    ctv_mem/mem[0][0][7][7]_i_480_n_0
+                         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.520    25.606 r  ctv_mem/mem_reg[0][0][7][7]_i_320/CO[3]
+                         net (fo=7, unplaced)         0.953    26.559    ctv_mem/mem_reg[0][0][7][7]_i_320_n_0
+                         LUT6 (Prop_lut6_I4_O)        0.124    26.683 r  ctv_mem/mem[0][0][7][0]_i_47/O
+                         net (fo=1, unplaced)         0.000    26.683    ctv_mem/mem[0][0][7][0]_i_47_n_0
+                         MUXF7 (Prop_muxf7_I0_O)      0.241    26.924 r  ctv_mem/mem_reg[0][0][7][0]_i_24/O
+                         net (fo=5, unplaced)         0.933    27.857    ctv_mem/cnu/(null)[0].s2__0[2]
+                         LUT6 (Prop_lut6_I3_O)        0.298    28.155 r  ctv_mem/mem[0][0][7][7]_i_175/O
+                         net (fo=1, unplaced)         0.639    28.794    ctv_mem/mem[0][0][7][7]_i_175_n_0
+                         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.520    29.314 r  ctv_mem/mem_reg[0][0][7][7]_i_87/CO[3]
+                         net (fo=12, unplaced)        0.966    30.280    ctv_mem/mem_reg[0][0][7][7]_i_87_n_0
+                         LUT5 (Prop_lut5_I3_O)        0.124    30.404 r  ctv_mem/mem[0][0][7][0]_i_30/O
+                         net (fo=1, unplaced)         0.419    30.823    ctv_mem/mem[0][0][7][0]_i_30_n_0
+                         LUT5 (Prop_lut5_I4_O)        0.124    30.947 r  ctv_mem/mem[0][0][7][0]_i_7/O
+                         net (fo=2, unplaced)         0.460    31.407    ctv_mem/cnu/fsec_return[0]
+                         LUT6 (Prop_lut6_I5_O)        0.124    31.531 r  ctv_mem/mem[0][0][7][0]_i_11/O
+                         net (fo=1, unplaced)         0.000    31.531    ctv_mem/mem[0][0][7][0]_i_11_n_0
+                         CARRY4 (Prop_carry4_S[0]_O[3])
+                                                      0.608    32.139 r  ctv_mem/mem_reg[0][0][7][0]_i_2/O[3]
+                         net (fo=8, unplaced)         0.656    32.795    ctv_mem/mem_reg[0][0][7][0]_i_2_n_4
+                         LUT6 (Prop_lut6_I0_O)        0.307    33.102 r  ctv_mem/mem[0][0][2][3]_i_4/O
+                         net (fo=7, unplaced)         1.146    34.248    ctv_mem/mem_reg[0][0][7][0]_i_3_4
+                         LUT5 (Prop_lut5_I0_O)        0.124    34.372 f  ctv_mem/mem[0][0][2][7]_i_4/O
+                         net (fo=5, unplaced)         0.447    34.819    ctv_mem/mem[0][0][2][4]_i_3_0
+                         LUT5 (Prop_lut5_I2_O)        0.124    34.943 r  ctv_mem/mem[0][0][2][3]_i_5/O
+                         net (fo=16, unplaced)        0.503    35.446    app_mem/mem_reg[381][6]_i_15_0
+                         LUT6 (Prop_lut6_I3_O)        0.124    35.570 r  app_mem/mem[381][6]_i_33/O
+                         net (fo=1, unplaced)         0.000    35.570    app_mem/mem[381][6]_i_33_n_0
+                         CARRY4 (Prop_carry4_S[1]_O[3])
+                                                      0.643    36.213 r  app_mem/mem_reg[381][6]_i_15/O[3]
+                         net (fo=7, unplaced)         0.635    36.848    app_mem/mem_reg[381][6]_i_15_n_4
+                         LUT5 (Prop_lut5_I4_O)        0.307    37.155 r  app_mem/mem[381][6]_i_16/O
+                         net (fo=27, unplaced)        0.516    37.671    app_mem/mem[381][6]_i_16_n_0
+                         LUT6 (Prop_lut6_I3_O)        0.124    37.795 r  app_mem/mem[178][3]_i_9/O
+                         net (fo=97, unplaced)        0.548    38.343    app_mem/mem[178][3]_i_9_n_0
+                         LUT2 (Prop_lut2_I1_O)        0.124    38.467 r  app_mem/mem[383][3]_i_9/O
+                         net (fo=71, unplaced)        0.540    39.007    app_mem/mem[383][3]_i_9_n_0
+                         LUT6 (Prop_lut6_I0_O)        0.124    39.131 r  app_mem/mem[135][3]_i_7/O
+                         net (fo=1, unplaced)         0.449    39.580    app_mem/mem[135][3]_i_7_n_0
+                         LUT6 (Prop_lut6_I4_O)        0.124    39.704 r  app_mem/mem[135][3]_i_6/O
+                         net (fo=1, unplaced)         0.449    40.153    app_mem/mem[135][3]_i_6_n_0
+                         LUT6 (Prop_lut6_I2_O)        0.124    40.277 r  app_mem/mem[135][3]_i_4/O
+                         net (fo=1, unplaced)         0.449    40.726    app_mem/mem[135][3]_i_4_n_0
+                         LUT6 (Prop_lut6_I4_O)        0.124    40.850 r  app_mem/mem[135][3]_i_1/O
+                         net (fo=1, unplaced)         0.000    40.850    app_mem/mem[135][3]_i_1_n_0
+                         FDRE                                         r  app_mem/mem_reg[135][3]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        5.000     5.000 r  
+                                                      0.000     5.000 r  clk (IN)
+                         net (fo=21409, unset)        0.924     5.924    app_mem/clk
+                         FDRE                                         r  app_mem/mem_reg[135][3]/C
+                         clock pessimism              0.000     5.924    
+                         clock uncertainty           -0.035     5.889    
+                         FDRE (Setup_fdre_C_D)        0.077     5.966    app_mem/mem_reg[135][3]
+  -------------------------------------------------------------------
+                         required time                          5.966    
+                         arrival time                         -40.850    
+  -------------------------------------------------------------------
+                         slack                                -34.884    
+
+
+
+
+
+Pulse Width Checks
+--------------------------------------------------------------------------------------
+Clock Name:         clk
+Waveform(ns):       { 0.000 2.500 }
+Period(ns):         5.000
+Sources:            { clk }
+
+Check Type        Corner  Lib Pin  Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location  Pin
+Min Period        n/a     FDPE/C   n/a            1.000         5.000       4.000                FSM_onehot_state_reg[0]/C
+Min Period        n/a     FDCE/C   n/a            1.000         5.000       4.000                FSM_onehot_state_reg[1]/C
+Min Period        n/a     FDCE/C   n/a            1.000         5.000       4.000                FSM_onehot_state_reg[2]/C
+Min Period        n/a     FDCE/C   n/a            1.000         5.000       4.000                FSM_onehot_state_reg[3]/C
+Min Period        n/a     FDCE/C   n/a            1.000         5.000       4.000                FSM_onehot_state_reg[4]/C
+Low Pulse Width   Slow    FDPE/C   n/a            0.500         2.500       2.000                FSM_onehot_state_reg[0]/C
+Low Pulse Width   Fast    FDPE/C   n/a            0.500         2.500       2.000                FSM_onehot_state_reg[0]/C
+Low Pulse Width   Slow    FDCE/C   n/a            0.500         2.500       2.000                FSM_onehot_state_reg[1]/C
+Low Pulse Width   Fast    FDCE/C   n/a            0.500         2.500       2.000                FSM_onehot_state_reg[1]/C
+Low Pulse Width   Slow    FDCE/C   n/a            0.500         2.500       2.000                FSM_onehot_state_reg[2]/C
+High Pulse Width  Slow    FDPE/C   n/a            0.500         2.500       2.000                FSM_onehot_state_reg[0]/C
+High Pulse Width  Fast    FDPE/C   n/a            0.500         2.500       2.000                FSM_onehot_state_reg[0]/C
+High Pulse Width  Slow    FDCE/C   n/a            0.500         2.500       2.000                FSM_onehot_state_reg[1]/C
+High Pulse Width  Fast    FDCE/C   n/a            0.500         2.500       2.000                FSM_onehot_state_reg[1]/C
+High Pulse Width  Slow    FDCE/C   n/a            0.500         2.500       2.000                FSM_onehot_state_reg[2]/C
+
+
+

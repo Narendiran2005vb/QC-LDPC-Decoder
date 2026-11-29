@@ -1,0 +1,810 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2022.2 (win64) Build 3671981 Fri Oct 14 05:00:03 MDT 2022
+| Date         : Sat Nov 28 22:38:52 2026
+| Host         : VBs-Lap running 64-bit major release  (build 9200)
+| Command      : report_timing_summary -delay_type max -max_paths 5 -file C:/Users/NARENDIRAN/Desktop/Diwali/ldpc_decoder_wip_working/ldpc_decoder/vivado/reports_zed/timing_synth.rpt
+| Design       : ldpc_decoder_zed
+| Device       : 7z020-clg484
+| Speed File   : -1  PRODUCTION 1.12 2019-11-22
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Summary Report
+
+------------------------------------------------------------------------------------------------
+| Timer Settings
+| --------------
+------------------------------------------------------------------------------------------------
+
+  Enable Multi Corner Analysis               :  Yes
+  Enable Pessimism Removal                   :  Yes
+  Pessimism Removal Resolution               :  Nearest Common Node
+  Enable Input Delay Default Clock           :  No
+  Enable Preset / Clear Arcs                 :  No
+  Disable Flight Delays                      :  No
+  Ignore I/O Paths                           :  No
+  Timing Early Launch at Borrowing Latches   :  No
+  Borrow Time for Max Delay Exceptions       :  Yes
+  Merge Timing Exceptions                    :  Yes
+
+  Corner  Analyze    Analyze    
+  Name    Max Paths  Min Paths  
+  ------  ---------  ---------  
+  Slow    Yes        Yes        
+  Fast    Yes        Yes        
+
+
+------------------------------------------------------------------------------------------------
+| Report Methodology
+| ------------------
+------------------------------------------------------------------------------------------------
+
+No report available as report_methodology has not been run prior. Run report_methodology on the current design for the summary of methodology violations.
+
+
+
+check_timing report
+
+Table of Contents
+-----------------
+1. checking no_clock (0)
+2. checking constant_clock (0)
+3. checking pulse_width_clock (0)
+4. checking unconstrained_internal_endpoints (0)
+5. checking no_input_delay (5186)
+6. checking no_output_delay (654)
+7. checking multiple_clock (0)
+8. checking generated_clocks (0)
+9. checking loops (0)
+10. checking partial_input_delay (0)
+11. checking partial_output_delay (0)
+12. checking latch_loops (0)
+
+1. checking no_clock (0)
+------------------------
+ There are 0 register/latch pins with no clock.
+
+
+2. checking constant_clock (0)
+------------------------------
+ There are 0 register/latch pins with constant_clock.
+
+
+3. checking pulse_width_clock (0)
+---------------------------------
+ There are 0 register/latch pins which need pulse_width check
+
+
+4. checking unconstrained_internal_endpoints (0)
+------------------------------------------------
+ There are 0 pins that are not constrained for maximum delay.
+
+ There are 0 pins that are not constrained for maximum delay due to constant clock.
+
+
+5. checking no_input_delay (5186)
+---------------------------------
+ There are 5186 input ports with no input delay specified. (HIGH)
+
+ There are 0 input ports with no input delay but user has a false path constraint.
+
+
+6. checking no_output_delay (654)
+---------------------------------
+ There are 654 ports with no output delay specified. (HIGH)
+
+ There are 0 ports with no output delay but user has a false path constraint
+
+ There are 0 ports with no output delay but with a timing clock defined on it or propagating through it
+
+
+7. checking multiple_clock (0)
+------------------------------
+ There are 0 register/latch pins with multiple clocks.
+
+
+8. checking generated_clocks (0)
+--------------------------------
+ There are 0 generated clocks that are not connected to a clock source.
+
+
+9. checking loops (0)
+---------------------
+ There are 0 combinational loops in the design.
+
+
+10. checking partial_input_delay (0)
+------------------------------------
+ There are 0 input ports with partial input delay specified.
+
+
+11. checking partial_output_delay (0)
+-------------------------------------
+ There are 0 ports with partial output delay specified.
+
+
+12. checking latch_loops (0)
+----------------------------
+ There are 0 combinational latch loops in the design through latch input
+
+
+
+------------------------------------------------------------------------------------------------
+| Design Timing Summary
+| ---------------------
+------------------------------------------------------------------------------------------------
+
+    WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+    -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+    -21.795  -131648.688                   7226                20929        1.520        0.000                       0                  9819  
+
+
+Timing constraints are not met.
+
+
+------------------------------------------------------------------------------------------------
+| Clock Summary
+| -------------
+------------------------------------------------------------------------------------------------
+
+Clock  Waveform(ns)         Period(ns)      Frequency(MHz)
+-----  ------------         ----------      --------------
+clk    {0.000 2.500}        5.000           200.000         
+
+
+------------------------------------------------------------------------------------------------
+| Intra Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+Clock             WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+-----             -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+clk               -21.795  -131648.688                   7226                20929        1.520        0.000                       0                  9819  
+
+
+------------------------------------------------------------------------------------------------
+| Inter Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints  
+----------    --------          -------      -------  ---------------------  -------------------  
+
+
+------------------------------------------------------------------------------------------------
+| Other Path Groups Table
+| -----------------------
+------------------------------------------------------------------------------------------------
+
+Path Group    From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints  
+----------    ----------    --------          -------      -------  ---------------------  -------------------  
+
+
+------------------------------------------------------------------------------------------------
+| Timing Details
+| --------------
+------------------------------------------------------------------------------------------------
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  clk
+  To Clock:  clk
+
+Setup :         7226  Failing Endpoints,  Worst Slack      -21.795ns,  Total Violation  -131648.689ns
+Hold  :           NA  Failing Endpoints,  Worst Slack           NA  ,  Total Violation           NA
+PW    :            0  Failing Endpoints,  Worst Slack        1.520ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (VIOLATED) :        -21.795ns  (required time - arrival time)
+  Source:                 row_cnt_reg[3]/C
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            app_blk_reg[0][160]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (clk rise@5.000ns - clk rise@0.000ns)
+  Data Path Delay:        26.788ns  (logic 8.113ns (30.286%)  route 18.675ns (69.714%))
+  Logic Levels:           32  (CARRY4=7 LUT3=2 LUT4=6 LUT5=5 LUT6=11 MUXF7=1)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 5.924 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=9818, unset)         0.973     0.973    clk
+                         FDCE                                         r  row_cnt_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+                         FDCE (Prop_fdce_C_Q)         0.518     1.491 r  row_cnt_reg[3]/Q
+                         net (fo=153, unplaced)       0.851     2.342    cores/core[15].u/vtc_blk/app_blk_reg[22][167][3]
+                         LUT4 (Prop_lut4_I1_O)        0.295     2.637 f  cores/core[15].u/vtc_blk/vtc_out3__143_carry_i_16__0/O
+                         net (fo=131, unplaced)       1.008     3.645    cores/core[22].u/vtc_blk/vtc_out3__143_carry__0_i_17__17_0
+                         LUT6 (Prop_lut6_I0_O)        0.124     3.769 r  cores/core[22].u/vtc_blk/vtc_out3__143_carry__0_i_11__8/O
+                         net (fo=1, unplaced)         0.449     4.218    cores/core[22].u/vtc_blk/vtc_out3__143_carry__0_i_11__8_n_0
+                         LUT5 (Prop_lut5_I0_O)        0.124     4.342 r  cores/core[22].u/vtc_blk/vtc_out3__143_carry__0_i_2__23/O
+                         net (fo=3, unplaced)         0.657     4.999    cores/core[22].u/vtc_blk/row_cnt_reg[3]_rep__16_0[1]
+                         CARRY4 (Prop_carry4_DI[1]_O[3])
+                                                      0.629     5.628 f  cores/core[22].u/vtc_blk/vtc_out3__143_carry__0/O[3]
+                         net (fo=26, unplaced)        0.684     6.312    cores/core[22].u/vtc_blk/p_1_in1_in
+                         LUT5 (Prop_lut5_I2_O)        0.307     6.619 f  cores/core[22].u/vtc_blk/p_1_out_carry_i_59__2/O
+                         net (fo=6, unplaced)         0.934     7.553    cores/core[22].u/vtc_blk/p_1_out_carry_i_59__2_n_0
+                         LUT6 (Prop_lut6_I3_O)        0.124     7.677 f  cores/core[22].u/vtc_blk/p_1_out_carry_i_51__2/O
+                         net (fo=5, unplaced)         0.930     8.607    cores/core[22].u/vtc_blk/p_1_out_carry_i_51__2_n_0
+                         LUT6 (Prop_lut6_I1_O)        0.124     8.731 r  cores/core[22].u/vtc_blk/p_1_out_carry_i_49__1/O
+                         net (fo=1, unplaced)         0.449     9.180    cores/core[22].u/vtc_blk/p_1_out_carry_i_49__1_n_0
+                         LUT6 (Prop_lut6_I0_O)        0.124     9.304 r  cores/core[22].u/vtc_blk/p_1_out_carry_i_15__2/O
+                         net (fo=10, unplaced)        0.945    10.249    cores/core[22].u/vtc_blk/p_1_out_carry_i_15__2_n_0
+                         LUT4 (Prop_lut4_I0_O)        0.153    10.402 r  cores/core[22].u/vtc_blk/p_0_out__4_carry_i_29__2/O
+                         net (fo=1, unplaced)         0.000    10.402    cores/core[22].u/vtc_blk/p_0_out__4_carry_i_29__2_n_0
+                         CARRY4 (Prop_carry4_DI[2]_CO[3])
+                                                      0.432    10.834 r  cores/core[22].u/vtc_blk/p_0_out__4_carry_i_20__2/CO[3]
+                         net (fo=10, unplaced)        0.961    11.795    cores/core[22].u/vtc_blk/p_0_out__4_carry_i_20__2_n_0
+                         LUT3 (Prop_lut3_I1_O)        0.124    11.919 f  cores/core[22].u/vtc_blk/p_0_out__4_carry_i_11__2/O
+                         net (fo=25, unplaced)        0.514    12.433    cores/core[22].u/vtc_blk/p_0_out__4_carry_i_11__2_n_0
+                         LUT6 (Prop_lut6_I5_O)        0.124    12.557 r  cores/core[22].u/vtc_blk/fmin_return1__4_carry_i_29__2/O
+                         net (fo=2, unplaced)         0.485    13.042    cores/core[22].u/vtc_blk/fmin_return1__4_carry_i_29__2_n_0
+                         CARRY4 (Prop_carry4_DI[2]_CO[3])
+                                                      0.404    13.446 r  cores/core[22].u/vtc_blk/fmin_return1_carry_i_63__2/CO[3]
+                         net (fo=17, unplaced)        0.974    14.420    cores/core[22].u/vtc_blk/fmin_return1_carry_i_63__2_n_0
+                         LUT4 (Prop_lut4_I3_O)        0.124    14.544 f  cores/core[22].u/vtc_blk/fmin_return1_carry_i_53__2/O
+                         net (fo=3, unplaced)         0.920    15.464    cores/core[22].u/vtc_blk/fmin_return1_carry_i_53__2_n_0
+                         LUT6 (Prop_lut6_I2_O)        0.124    15.588 f  cores/core[22].u/vtc_blk/fmin_return1_carry_i_24__2/O
+                         net (fo=3, unplaced)         0.467    16.055    cores/core[22].u/vtc_blk/fmin_return1_carry_i_24__2_n_0
+                         LUT6 (Prop_lut6_I5_O)        0.124    16.179 r  cores/core[22].u/vtc_blk/fmin_return1_carry_i_4__2/O
+                         net (fo=1, unplaced)         0.333    16.512    cores/core[22].u/cnu/ctv_ring[88][180]_i_26[0]
+                         CARRY4 (Prop_carry4_DI[0]_CO[3])
+                                                      0.550    17.062 r  cores/core[22].u/cnu/fmin_return1_carry/CO[3]
+                         net (fo=10, unplaced)        0.961    18.023    cores/core[22].u/vtc_blk/ctv_ring[88][180]_i_10_0[0]
+                         LUT6 (Prop_lut6_I5_O)        0.124    18.147 r  cores/core[22].u/vtc_blk/ctv_ring[88][180]_i_26/O
+                         net (fo=1, unplaced)         0.449    18.596    cores/core[22].u/vtc_blk/ctv_ring[88][180]_i_26_n_0
+                         LUT5 (Prop_lut5_I4_O)        0.124    18.720 r  cores/core[22].u/vtc_blk/ctv_ring[88][180]_i_10/O
+                         net (fo=2, unplaced)         0.650    19.370    cores/core[22].u/vtc_blk/fmin_return1_carry_i_18__2_0[1]
+                         CARRY4 (Prop_carry4_DI[1]_O[2])
+                                                      0.566    19.936 r  cores/core[22].u/vtc_blk/ctv_ring_reg[88][180]_i_6/O[2]
+                         net (fo=16, unplaced)        0.506    20.442    cores/core[22].u/vtc_blk/ctv_ring_reg[88][180]_i_6_n_5
+                         LUT3 (Prop_lut3_I2_O)        0.301    20.743 r  cores/core[22].u/vtc_blk/ctv_ring[88][179]_i_3/O
+                         net (fo=3, unplaced)         0.920    21.663    cores/core[22].u/vtc_blk/ctv_ring[88][179]_i_3_n_0
+                         LUT4 (Prop_lut4_I1_O)        0.124    21.787 r  cores/core[22].u/vtc_blk/ctv_ring[88][183]_i_5/O
+                         net (fo=1, unplaced)         0.449    22.236    cores/core[22].u/vtc_blk/ctv_ring[88][183]_i_5_n_0
+                         LUT4 (Prop_lut4_I3_O)        0.124    22.360 r  cores/core[22].u/vtc_blk/ctv_ring[88][183]_i_1/O
+                         net (fo=4, unplaced)         0.473    22.833    cores/core[22].u/vtc_blk/ctv_ring[88][183]_i_5_0[5]
+                         LUT5 (Prop_lut5_I4_O)        0.124    22.957 r  cores/core[22].u/vtc_blk/app_blk[0][207]_i_36/O
+                         net (fo=1, unplaced)         0.000    22.957    cores/core[22].u/vtc_blk/app_blk[0][207]_i_36_n_0
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.533    23.490 r  cores/core[22].u/vtc_blk/app_blk_reg[0][207]_i_13/CO[3]
+                         net (fo=1, unplaced)         0.000    23.490    cores/core[22].u/vtc_blk/app_blk_reg[0][207]_i_13_n_0
+                         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.281    23.771 f  cores/core[22].u/vtc_blk/app_blk_reg[0][207]_i_7/CO[0]
+                         net (fo=20, unplaced)        0.371    24.142    cores_n_2710
+                         LUT5 (Prop_lut5_I2_O)        0.367    24.509 f  app_blk[0][206]_i_14/O
+                         net (fo=1, unplaced)         0.449    24.958    app_blk[0][206]_i_14_n_0
+                         LUT6 (Prop_lut6_I5_O)        0.124    25.082 f  app_blk[0][206]_i_10/O
+                         net (fo=7, unplaced)         0.484    25.566    app_blk[0][206]_i_10_n_0
+                         LUT4 (Prop_lut4_I3_O)        0.124    25.690 r  app_blk[0][200]_i_4/O
+                         net (fo=12, unplaced)        0.950    26.640    app_blk[0][200]_i_4_n_0
+                         LUT6 (Prop_lut6_I1_O)        0.124    26.764 r  app_blk[0][160]_i_6/O
+                         net (fo=1, unplaced)         0.000    26.764    app_blk[0][160]_i_6_n_0
+                         MUXF7 (Prop_muxf7_I1_O)      0.247    27.011 r  app_blk_reg[0][160]_i_3/O
+                         net (fo=1, unplaced)         0.452    27.463    app_blk_reg[0][160]_i_3_n_0
+                         LUT6 (Prop_lut6_I4_O)        0.298    27.761 r  app_blk[0][160]_i_1/O
+                         net (fo=1, unplaced)         0.000    27.761    app_blk__2[160]
+                         FDRE                                         r  app_blk_reg[0][160]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        5.000     5.000 r  
+                                                      0.000     5.000 r  clk (IN)
+                         net (fo=9818, unset)         0.924     5.924    clk
+                         FDRE                                         r  app_blk_reg[0][160]/C
+                         clock pessimism              0.000     5.924    
+                         clock uncertainty           -0.035     5.889    
+                         FDRE (Setup_fdre_C_D)        0.077     5.966    app_blk_reg[0][160]
+  -------------------------------------------------------------------
+                         required time                          5.966    
+                         arrival time                         -27.761    
+  -------------------------------------------------------------------
+                         slack                                -21.795    
+
+Slack (VIOLATED) :        -21.795ns  (required time - arrival time)
+  Source:                 row_cnt_reg[3]/C
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            app_blk_reg[0][161]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (clk rise@5.000ns - clk rise@0.000ns)
+  Data Path Delay:        26.788ns  (logic 8.113ns (30.286%)  route 18.675ns (69.714%))
+  Logic Levels:           32  (CARRY4=7 LUT3=2 LUT4=6 LUT5=5 LUT6=11 MUXF7=1)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 5.924 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=9818, unset)         0.973     0.973    clk
+                         FDCE                                         r  row_cnt_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+                         FDCE (Prop_fdce_C_Q)         0.518     1.491 r  row_cnt_reg[3]/Q
+                         net (fo=153, unplaced)       0.851     2.342    cores/core[15].u/vtc_blk/app_blk_reg[22][167][3]
+                         LUT4 (Prop_lut4_I1_O)        0.295     2.637 f  cores/core[15].u/vtc_blk/vtc_out3__143_carry_i_16__0/O
+                         net (fo=131, unplaced)       1.008     3.645    cores/core[22].u/vtc_blk/vtc_out3__143_carry__0_i_17__17_0
+                         LUT6 (Prop_lut6_I0_O)        0.124     3.769 r  cores/core[22].u/vtc_blk/vtc_out3__143_carry__0_i_11__8/O
+                         net (fo=1, unplaced)         0.449     4.218    cores/core[22].u/vtc_blk/vtc_out3__143_carry__0_i_11__8_n_0
+                         LUT5 (Prop_lut5_I0_O)        0.124     4.342 r  cores/core[22].u/vtc_blk/vtc_out3__143_carry__0_i_2__23/O
+                         net (fo=3, unplaced)         0.657     4.999    cores/core[22].u/vtc_blk/row_cnt_reg[3]_rep__16_0[1]
+                         CARRY4 (Prop_carry4_DI[1]_O[3])
+                                                      0.629     5.628 f  cores/core[22].u/vtc_blk/vtc_out3__143_carry__0/O[3]
+                         net (fo=26, unplaced)        0.684     6.312    cores/core[22].u/vtc_blk/p_1_in1_in
+                         LUT5 (Prop_lut5_I2_O)        0.307     6.619 f  cores/core[22].u/vtc_blk/p_1_out_carry_i_59__2/O
+                         net (fo=6, unplaced)         0.934     7.553    cores/core[22].u/vtc_blk/p_1_out_carry_i_59__2_n_0
+                         LUT6 (Prop_lut6_I3_O)        0.124     7.677 f  cores/core[22].u/vtc_blk/p_1_out_carry_i_51__2/O
+                         net (fo=5, unplaced)         0.930     8.607    cores/core[22].u/vtc_blk/p_1_out_carry_i_51__2_n_0
+                         LUT6 (Prop_lut6_I1_O)        0.124     8.731 r  cores/core[22].u/vtc_blk/p_1_out_carry_i_49__1/O
+                         net (fo=1, unplaced)         0.449     9.180    cores/core[22].u/vtc_blk/p_1_out_carry_i_49__1_n_0
+                         LUT6 (Prop_lut6_I0_O)        0.124     9.304 r  cores/core[22].u/vtc_blk/p_1_out_carry_i_15__2/O
+                         net (fo=10, unplaced)        0.945    10.249    cores/core[22].u/vtc_blk/p_1_out_carry_i_15__2_n_0
+                         LUT4 (Prop_lut4_I0_O)        0.153    10.402 r  cores/core[22].u/vtc_blk/p_0_out__4_carry_i_29__2/O
+                         net (fo=1, unplaced)         0.000    10.402    cores/core[22].u/vtc_blk/p_0_out__4_carry_i_29__2_n_0
+                         CARRY4 (Prop_carry4_DI[2]_CO[3])
+                                                      0.432    10.834 r  cores/core[22].u/vtc_blk/p_0_out__4_carry_i_20__2/CO[3]
+                         net (fo=10, unplaced)        0.961    11.795    cores/core[22].u/vtc_blk/p_0_out__4_carry_i_20__2_n_0
+                         LUT3 (Prop_lut3_I1_O)        0.124    11.919 f  cores/core[22].u/vtc_blk/p_0_out__4_carry_i_11__2/O
+                         net (fo=25, unplaced)        0.514    12.433    cores/core[22].u/vtc_blk/p_0_out__4_carry_i_11__2_n_0
+                         LUT6 (Prop_lut6_I5_O)        0.124    12.557 r  cores/core[22].u/vtc_blk/fmin_return1__4_carry_i_29__2/O
+                         net (fo=2, unplaced)         0.485    13.042    cores/core[22].u/vtc_blk/fmin_return1__4_carry_i_29__2_n_0
+                         CARRY4 (Prop_carry4_DI[2]_CO[3])
+                                                      0.404    13.446 r  cores/core[22].u/vtc_blk/fmin_return1_carry_i_63__2/CO[3]
+                         net (fo=17, unplaced)        0.974    14.420    cores/core[22].u/vtc_blk/fmin_return1_carry_i_63__2_n_0
+                         LUT4 (Prop_lut4_I3_O)        0.124    14.544 f  cores/core[22].u/vtc_blk/fmin_return1_carry_i_53__2/O
+                         net (fo=3, unplaced)         0.920    15.464    cores/core[22].u/vtc_blk/fmin_return1_carry_i_53__2_n_0
+                         LUT6 (Prop_lut6_I2_O)        0.124    15.588 f  cores/core[22].u/vtc_blk/fmin_return1_carry_i_24__2/O
+                         net (fo=3, unplaced)         0.467    16.055    cores/core[22].u/vtc_blk/fmin_return1_carry_i_24__2_n_0
+                         LUT6 (Prop_lut6_I5_O)        0.124    16.179 r  cores/core[22].u/vtc_blk/fmin_return1_carry_i_4__2/O
+                         net (fo=1, unplaced)         0.333    16.512    cores/core[22].u/cnu/ctv_ring[88][180]_i_26[0]
+                         CARRY4 (Prop_carry4_DI[0]_CO[3])
+                                                      0.550    17.062 r  cores/core[22].u/cnu/fmin_return1_carry/CO[3]
+                         net (fo=10, unplaced)        0.961    18.023    cores/core[22].u/vtc_blk/ctv_ring[88][180]_i_10_0[0]
+                         LUT6 (Prop_lut6_I5_O)        0.124    18.147 r  cores/core[22].u/vtc_blk/ctv_ring[88][180]_i_26/O
+                         net (fo=1, unplaced)         0.449    18.596    cores/core[22].u/vtc_blk/ctv_ring[88][180]_i_26_n_0
+                         LUT5 (Prop_lut5_I4_O)        0.124    18.720 r  cores/core[22].u/vtc_blk/ctv_ring[88][180]_i_10/O
+                         net (fo=2, unplaced)         0.650    19.370    cores/core[22].u/vtc_blk/fmin_return1_carry_i_18__2_0[1]
+                         CARRY4 (Prop_carry4_DI[1]_O[2])
+                                                      0.566    19.936 r  cores/core[22].u/vtc_blk/ctv_ring_reg[88][180]_i_6/O[2]
+                         net (fo=16, unplaced)        0.506    20.442    cores/core[22].u/vtc_blk/ctv_ring_reg[88][180]_i_6_n_5
+                         LUT3 (Prop_lut3_I2_O)        0.301    20.743 r  cores/core[22].u/vtc_blk/ctv_ring[88][179]_i_3/O
+                         net (fo=3, unplaced)         0.920    21.663    cores/core[22].u/vtc_blk/ctv_ring[88][179]_i_3_n_0
+                         LUT4 (Prop_lut4_I1_O)        0.124    21.787 r  cores/core[22].u/vtc_blk/ctv_ring[88][183]_i_5/O
+                         net (fo=1, unplaced)         0.449    22.236    cores/core[22].u/vtc_blk/ctv_ring[88][183]_i_5_n_0
+                         LUT4 (Prop_lut4_I3_O)        0.124    22.360 r  cores/core[22].u/vtc_blk/ctv_ring[88][183]_i_1/O
+                         net (fo=4, unplaced)         0.473    22.833    cores/core[22].u/vtc_blk/ctv_ring[88][183]_i_5_0[5]
+                         LUT5 (Prop_lut5_I4_O)        0.124    22.957 r  cores/core[22].u/vtc_blk/app_blk[0][207]_i_36/O
+                         net (fo=1, unplaced)         0.000    22.957    cores/core[22].u/vtc_blk/app_blk[0][207]_i_36_n_0
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.533    23.490 r  cores/core[22].u/vtc_blk/app_blk_reg[0][207]_i_13/CO[3]
+                         net (fo=1, unplaced)         0.000    23.490    cores/core[22].u/vtc_blk/app_blk_reg[0][207]_i_13_n_0
+                         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.281    23.771 r  cores/core[22].u/vtc_blk/app_blk_reg[0][207]_i_7/CO[0]
+                         net (fo=20, unplaced)        0.371    24.142    cores_n_2710
+                         LUT5 (Prop_lut5_I2_O)        0.367    24.509 r  app_blk[0][206]_i_14/O
+                         net (fo=1, unplaced)         0.449    24.958    app_blk[0][206]_i_14_n_0
+                         LUT6 (Prop_lut6_I5_O)        0.124    25.082 r  app_blk[0][206]_i_10/O
+                         net (fo=7, unplaced)         0.484    25.566    app_blk[0][206]_i_10_n_0
+                         LUT4 (Prop_lut4_I1_O)        0.124    25.690 r  app_blk[0][201]_i_4/O
+                         net (fo=12, unplaced)        0.950    26.640    app_blk[0][201]_i_4_n_0
+                         LUT6 (Prop_lut6_I1_O)        0.124    26.764 r  app_blk[0][161]_i_6/O
+                         net (fo=1, unplaced)         0.000    26.764    app_blk[0][161]_i_6_n_0
+                         MUXF7 (Prop_muxf7_I1_O)      0.247    27.011 r  app_blk_reg[0][161]_i_3/O
+                         net (fo=1, unplaced)         0.452    27.463    app_blk_reg[0][161]_i_3_n_0
+                         LUT6 (Prop_lut6_I4_O)        0.298    27.761 r  app_blk[0][161]_i_1/O
+                         net (fo=1, unplaced)         0.000    27.761    app_blk__2[161]
+                         FDRE                                         r  app_blk_reg[0][161]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        5.000     5.000 r  
+                                                      0.000     5.000 r  clk (IN)
+                         net (fo=9818, unset)         0.924     5.924    clk
+                         FDRE                                         r  app_blk_reg[0][161]/C
+                         clock pessimism              0.000     5.924    
+                         clock uncertainty           -0.035     5.889    
+                         FDRE (Setup_fdre_C_D)        0.077     5.966    app_blk_reg[0][161]
+  -------------------------------------------------------------------
+                         required time                          5.966    
+                         arrival time                         -27.761    
+  -------------------------------------------------------------------
+                         slack                                -21.795    
+
+Slack (VIOLATED) :        -21.795ns  (required time - arrival time)
+  Source:                 row_cnt_reg[3]/C
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            app_blk_reg[0][162]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (clk rise@5.000ns - clk rise@0.000ns)
+  Data Path Delay:        26.788ns  (logic 8.113ns (30.286%)  route 18.675ns (69.714%))
+  Logic Levels:           32  (CARRY4=7 LUT3=2 LUT4=6 LUT5=5 LUT6=11 MUXF7=1)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 5.924 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=9818, unset)         0.973     0.973    clk
+                         FDCE                                         r  row_cnt_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+                         FDCE (Prop_fdce_C_Q)         0.518     1.491 r  row_cnt_reg[3]/Q
+                         net (fo=153, unplaced)       0.851     2.342    cores/core[15].u/vtc_blk/app_blk_reg[22][167][3]
+                         LUT4 (Prop_lut4_I1_O)        0.295     2.637 f  cores/core[15].u/vtc_blk/vtc_out3__143_carry_i_16__0/O
+                         net (fo=131, unplaced)       1.008     3.645    cores/core[22].u/vtc_blk/vtc_out3__143_carry__0_i_17__17_0
+                         LUT6 (Prop_lut6_I0_O)        0.124     3.769 r  cores/core[22].u/vtc_blk/vtc_out3__143_carry__0_i_11__8/O
+                         net (fo=1, unplaced)         0.449     4.218    cores/core[22].u/vtc_blk/vtc_out3__143_carry__0_i_11__8_n_0
+                         LUT5 (Prop_lut5_I0_O)        0.124     4.342 r  cores/core[22].u/vtc_blk/vtc_out3__143_carry__0_i_2__23/O
+                         net (fo=3, unplaced)         0.657     4.999    cores/core[22].u/vtc_blk/row_cnt_reg[3]_rep__16_0[1]
+                         CARRY4 (Prop_carry4_DI[1]_O[3])
+                                                      0.629     5.628 f  cores/core[22].u/vtc_blk/vtc_out3__143_carry__0/O[3]
+                         net (fo=26, unplaced)        0.684     6.312    cores/core[22].u/vtc_blk/p_1_in1_in
+                         LUT5 (Prop_lut5_I2_O)        0.307     6.619 f  cores/core[22].u/vtc_blk/p_1_out_carry_i_59__2/O
+                         net (fo=6, unplaced)         0.934     7.553    cores/core[22].u/vtc_blk/p_1_out_carry_i_59__2_n_0
+                         LUT6 (Prop_lut6_I3_O)        0.124     7.677 f  cores/core[22].u/vtc_blk/p_1_out_carry_i_51__2/O
+                         net (fo=5, unplaced)         0.930     8.607    cores/core[22].u/vtc_blk/p_1_out_carry_i_51__2_n_0
+                         LUT6 (Prop_lut6_I1_O)        0.124     8.731 r  cores/core[22].u/vtc_blk/p_1_out_carry_i_49__1/O
+                         net (fo=1, unplaced)         0.449     9.180    cores/core[22].u/vtc_blk/p_1_out_carry_i_49__1_n_0
+                         LUT6 (Prop_lut6_I0_O)        0.124     9.304 r  cores/core[22].u/vtc_blk/p_1_out_carry_i_15__2/O
+                         net (fo=10, unplaced)        0.945    10.249    cores/core[22].u/vtc_blk/p_1_out_carry_i_15__2_n_0
+                         LUT4 (Prop_lut4_I0_O)        0.153    10.402 r  cores/core[22].u/vtc_blk/p_0_out__4_carry_i_29__2/O
+                         net (fo=1, unplaced)         0.000    10.402    cores/core[22].u/vtc_blk/p_0_out__4_carry_i_29__2_n_0
+                         CARRY4 (Prop_carry4_DI[2]_CO[3])
+                                                      0.432    10.834 r  cores/core[22].u/vtc_blk/p_0_out__4_carry_i_20__2/CO[3]
+                         net (fo=10, unplaced)        0.961    11.795    cores/core[22].u/vtc_blk/p_0_out__4_carry_i_20__2_n_0
+                         LUT3 (Prop_lut3_I1_O)        0.124    11.919 f  cores/core[22].u/vtc_blk/p_0_out__4_carry_i_11__2/O
+                         net (fo=25, unplaced)        0.514    12.433    cores/core[22].u/vtc_blk/p_0_out__4_carry_i_11__2_n_0
+                         LUT6 (Prop_lut6_I5_O)        0.124    12.557 r  cores/core[22].u/vtc_blk/fmin_return1__4_carry_i_29__2/O
+                         net (fo=2, unplaced)         0.485    13.042    cores/core[22].u/vtc_blk/fmin_return1__4_carry_i_29__2_n_0
+                         CARRY4 (Prop_carry4_DI[2]_CO[3])
+                                                      0.404    13.446 r  cores/core[22].u/vtc_blk/fmin_return1_carry_i_63__2/CO[3]
+                         net (fo=17, unplaced)        0.974    14.420    cores/core[22].u/vtc_blk/fmin_return1_carry_i_63__2_n_0
+                         LUT4 (Prop_lut4_I3_O)        0.124    14.544 f  cores/core[22].u/vtc_blk/fmin_return1_carry_i_53__2/O
+                         net (fo=3, unplaced)         0.920    15.464    cores/core[22].u/vtc_blk/fmin_return1_carry_i_53__2_n_0
+                         LUT6 (Prop_lut6_I2_O)        0.124    15.588 f  cores/core[22].u/vtc_blk/fmin_return1_carry_i_24__2/O
+                         net (fo=3, unplaced)         0.467    16.055    cores/core[22].u/vtc_blk/fmin_return1_carry_i_24__2_n_0
+                         LUT6 (Prop_lut6_I5_O)        0.124    16.179 r  cores/core[22].u/vtc_blk/fmin_return1_carry_i_4__2/O
+                         net (fo=1, unplaced)         0.333    16.512    cores/core[22].u/cnu/ctv_ring[88][180]_i_26[0]
+                         CARRY4 (Prop_carry4_DI[0]_CO[3])
+                                                      0.550    17.062 r  cores/core[22].u/cnu/fmin_return1_carry/CO[3]
+                         net (fo=10, unplaced)        0.961    18.023    cores/core[22].u/vtc_blk/ctv_ring[88][180]_i_10_0[0]
+                         LUT6 (Prop_lut6_I5_O)        0.124    18.147 r  cores/core[22].u/vtc_blk/ctv_ring[88][180]_i_26/O
+                         net (fo=1, unplaced)         0.449    18.596    cores/core[22].u/vtc_blk/ctv_ring[88][180]_i_26_n_0
+                         LUT5 (Prop_lut5_I4_O)        0.124    18.720 r  cores/core[22].u/vtc_blk/ctv_ring[88][180]_i_10/O
+                         net (fo=2, unplaced)         0.650    19.370    cores/core[22].u/vtc_blk/fmin_return1_carry_i_18__2_0[1]
+                         CARRY4 (Prop_carry4_DI[1]_O[2])
+                                                      0.566    19.936 r  cores/core[22].u/vtc_blk/ctv_ring_reg[88][180]_i_6/O[2]
+                         net (fo=16, unplaced)        0.506    20.442    cores/core[22].u/vtc_blk/ctv_ring_reg[88][180]_i_6_n_5
+                         LUT3 (Prop_lut3_I2_O)        0.301    20.743 r  cores/core[22].u/vtc_blk/ctv_ring[88][179]_i_3/O
+                         net (fo=3, unplaced)         0.920    21.663    cores/core[22].u/vtc_blk/ctv_ring[88][179]_i_3_n_0
+                         LUT4 (Prop_lut4_I1_O)        0.124    21.787 r  cores/core[22].u/vtc_blk/ctv_ring[88][183]_i_5/O
+                         net (fo=1, unplaced)         0.449    22.236    cores/core[22].u/vtc_blk/ctv_ring[88][183]_i_5_n_0
+                         LUT4 (Prop_lut4_I3_O)        0.124    22.360 r  cores/core[22].u/vtc_blk/ctv_ring[88][183]_i_1/O
+                         net (fo=4, unplaced)         0.473    22.833    cores/core[22].u/vtc_blk/ctv_ring[88][183]_i_5_0[5]
+                         LUT5 (Prop_lut5_I4_O)        0.124    22.957 r  cores/core[22].u/vtc_blk/app_blk[0][207]_i_36/O
+                         net (fo=1, unplaced)         0.000    22.957    cores/core[22].u/vtc_blk/app_blk[0][207]_i_36_n_0
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.533    23.490 r  cores/core[22].u/vtc_blk/app_blk_reg[0][207]_i_13/CO[3]
+                         net (fo=1, unplaced)         0.000    23.490    cores/core[22].u/vtc_blk/app_blk_reg[0][207]_i_13_n_0
+                         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.281    23.771 r  cores/core[22].u/vtc_blk/app_blk_reg[0][207]_i_7/CO[0]
+                         net (fo=20, unplaced)        0.371    24.142    cores_n_2710
+                         LUT5 (Prop_lut5_I2_O)        0.367    24.509 r  app_blk[0][206]_i_14/O
+                         net (fo=1, unplaced)         0.449    24.958    app_blk[0][206]_i_14_n_0
+                         LUT6 (Prop_lut6_I5_O)        0.124    25.082 r  app_blk[0][206]_i_10/O
+                         net (fo=7, unplaced)         0.484    25.566    app_blk[0][206]_i_10_n_0
+                         LUT4 (Prop_lut4_I1_O)        0.124    25.690 r  app_blk[0][202]_i_4/O
+                         net (fo=12, unplaced)        0.950    26.640    app_blk[0][202]_i_4_n_0
+                         LUT6 (Prop_lut6_I1_O)        0.124    26.764 r  app_blk[0][162]_i_6/O
+                         net (fo=1, unplaced)         0.000    26.764    app_blk[0][162]_i_6_n_0
+                         MUXF7 (Prop_muxf7_I1_O)      0.247    27.011 r  app_blk_reg[0][162]_i_3/O
+                         net (fo=1, unplaced)         0.452    27.463    app_blk_reg[0][162]_i_3_n_0
+                         LUT6 (Prop_lut6_I4_O)        0.298    27.761 r  app_blk[0][162]_i_1/O
+                         net (fo=1, unplaced)         0.000    27.761    app_blk__2[162]
+                         FDRE                                         r  app_blk_reg[0][162]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        5.000     5.000 r  
+                                                      0.000     5.000 r  clk (IN)
+                         net (fo=9818, unset)         0.924     5.924    clk
+                         FDRE                                         r  app_blk_reg[0][162]/C
+                         clock pessimism              0.000     5.924    
+                         clock uncertainty           -0.035     5.889    
+                         FDRE (Setup_fdre_C_D)        0.077     5.966    app_blk_reg[0][162]
+  -------------------------------------------------------------------
+                         required time                          5.966    
+                         arrival time                         -27.761    
+  -------------------------------------------------------------------
+                         slack                                -21.795    
+
+Slack (VIOLATED) :        -21.795ns  (required time - arrival time)
+  Source:                 row_cnt_reg[3]/C
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            app_blk_reg[0][163]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (clk rise@5.000ns - clk rise@0.000ns)
+  Data Path Delay:        26.788ns  (logic 8.113ns (30.286%)  route 18.675ns (69.714%))
+  Logic Levels:           32  (CARRY4=7 LUT3=2 LUT4=6 LUT5=5 LUT6=11 MUXF7=1)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 5.924 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=9818, unset)         0.973     0.973    clk
+                         FDCE                                         r  row_cnt_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+                         FDCE (Prop_fdce_C_Q)         0.518     1.491 r  row_cnt_reg[3]/Q
+                         net (fo=153, unplaced)       0.851     2.342    cores/core[15].u/vtc_blk/app_blk_reg[22][167][3]
+                         LUT4 (Prop_lut4_I1_O)        0.295     2.637 f  cores/core[15].u/vtc_blk/vtc_out3__143_carry_i_16__0/O
+                         net (fo=131, unplaced)       1.008     3.645    cores/core[22].u/vtc_blk/vtc_out3__143_carry__0_i_17__17_0
+                         LUT6 (Prop_lut6_I0_O)        0.124     3.769 r  cores/core[22].u/vtc_blk/vtc_out3__143_carry__0_i_11__8/O
+                         net (fo=1, unplaced)         0.449     4.218    cores/core[22].u/vtc_blk/vtc_out3__143_carry__0_i_11__8_n_0
+                         LUT5 (Prop_lut5_I0_O)        0.124     4.342 r  cores/core[22].u/vtc_blk/vtc_out3__143_carry__0_i_2__23/O
+                         net (fo=3, unplaced)         0.657     4.999    cores/core[22].u/vtc_blk/row_cnt_reg[3]_rep__16_0[1]
+                         CARRY4 (Prop_carry4_DI[1]_O[3])
+                                                      0.629     5.628 f  cores/core[22].u/vtc_blk/vtc_out3__143_carry__0/O[3]
+                         net (fo=26, unplaced)        0.684     6.312    cores/core[22].u/vtc_blk/p_1_in1_in
+                         LUT5 (Prop_lut5_I2_O)        0.307     6.619 f  cores/core[22].u/vtc_blk/p_1_out_carry_i_59__2/O
+                         net (fo=6, unplaced)         0.934     7.553    cores/core[22].u/vtc_blk/p_1_out_carry_i_59__2_n_0
+                         LUT6 (Prop_lut6_I3_O)        0.124     7.677 f  cores/core[22].u/vtc_blk/p_1_out_carry_i_51__2/O
+                         net (fo=5, unplaced)         0.930     8.607    cores/core[22].u/vtc_blk/p_1_out_carry_i_51__2_n_0
+                         LUT6 (Prop_lut6_I1_O)        0.124     8.731 r  cores/core[22].u/vtc_blk/p_1_out_carry_i_49__1/O
+                         net (fo=1, unplaced)         0.449     9.180    cores/core[22].u/vtc_blk/p_1_out_carry_i_49__1_n_0
+                         LUT6 (Prop_lut6_I0_O)        0.124     9.304 r  cores/core[22].u/vtc_blk/p_1_out_carry_i_15__2/O
+                         net (fo=10, unplaced)        0.945    10.249    cores/core[22].u/vtc_blk/p_1_out_carry_i_15__2_n_0
+                         LUT4 (Prop_lut4_I0_O)        0.153    10.402 r  cores/core[22].u/vtc_blk/p_0_out__4_carry_i_29__2/O
+                         net (fo=1, unplaced)         0.000    10.402    cores/core[22].u/vtc_blk/p_0_out__4_carry_i_29__2_n_0
+                         CARRY4 (Prop_carry4_DI[2]_CO[3])
+                                                      0.432    10.834 r  cores/core[22].u/vtc_blk/p_0_out__4_carry_i_20__2/CO[3]
+                         net (fo=10, unplaced)        0.961    11.795    cores/core[22].u/vtc_blk/p_0_out__4_carry_i_20__2_n_0
+                         LUT3 (Prop_lut3_I1_O)        0.124    11.919 f  cores/core[22].u/vtc_blk/p_0_out__4_carry_i_11__2/O
+                         net (fo=25, unplaced)        0.514    12.433    cores/core[22].u/vtc_blk/p_0_out__4_carry_i_11__2_n_0
+                         LUT6 (Prop_lut6_I5_O)        0.124    12.557 r  cores/core[22].u/vtc_blk/fmin_return1__4_carry_i_29__2/O
+                         net (fo=2, unplaced)         0.485    13.042    cores/core[22].u/vtc_blk/fmin_return1__4_carry_i_29__2_n_0
+                         CARRY4 (Prop_carry4_DI[2]_CO[3])
+                                                      0.404    13.446 r  cores/core[22].u/vtc_blk/fmin_return1_carry_i_63__2/CO[3]
+                         net (fo=17, unplaced)        0.974    14.420    cores/core[22].u/vtc_blk/fmin_return1_carry_i_63__2_n_0
+                         LUT4 (Prop_lut4_I3_O)        0.124    14.544 f  cores/core[22].u/vtc_blk/fmin_return1_carry_i_53__2/O
+                         net (fo=3, unplaced)         0.920    15.464    cores/core[22].u/vtc_blk/fmin_return1_carry_i_53__2_n_0
+                         LUT6 (Prop_lut6_I2_O)        0.124    15.588 f  cores/core[22].u/vtc_blk/fmin_return1_carry_i_24__2/O
+                         net (fo=3, unplaced)         0.467    16.055    cores/core[22].u/vtc_blk/fmin_return1_carry_i_24__2_n_0
+                         LUT6 (Prop_lut6_I5_O)        0.124    16.179 r  cores/core[22].u/vtc_blk/fmin_return1_carry_i_4__2/O
+                         net (fo=1, unplaced)         0.333    16.512    cores/core[22].u/cnu/ctv_ring[88][180]_i_26[0]
+                         CARRY4 (Prop_carry4_DI[0]_CO[3])
+                                                      0.550    17.062 r  cores/core[22].u/cnu/fmin_return1_carry/CO[3]
+                         net (fo=10, unplaced)        0.961    18.023    cores/core[22].u/vtc_blk/ctv_ring[88][180]_i_10_0[0]
+                         LUT6 (Prop_lut6_I5_O)        0.124    18.147 r  cores/core[22].u/vtc_blk/ctv_ring[88][180]_i_26/O
+                         net (fo=1, unplaced)         0.449    18.596    cores/core[22].u/vtc_blk/ctv_ring[88][180]_i_26_n_0
+                         LUT5 (Prop_lut5_I4_O)        0.124    18.720 r  cores/core[22].u/vtc_blk/ctv_ring[88][180]_i_10/O
+                         net (fo=2, unplaced)         0.650    19.370    cores/core[22].u/vtc_blk/fmin_return1_carry_i_18__2_0[1]
+                         CARRY4 (Prop_carry4_DI[1]_O[2])
+                                                      0.566    19.936 r  cores/core[22].u/vtc_blk/ctv_ring_reg[88][180]_i_6/O[2]
+                         net (fo=16, unplaced)        0.506    20.442    cores/core[22].u/vtc_blk/ctv_ring_reg[88][180]_i_6_n_5
+                         LUT3 (Prop_lut3_I2_O)        0.301    20.743 r  cores/core[22].u/vtc_blk/ctv_ring[88][179]_i_3/O
+                         net (fo=3, unplaced)         0.920    21.663    cores/core[22].u/vtc_blk/ctv_ring[88][179]_i_3_n_0
+                         LUT4 (Prop_lut4_I1_O)        0.124    21.787 r  cores/core[22].u/vtc_blk/ctv_ring[88][183]_i_5/O
+                         net (fo=1, unplaced)         0.449    22.236    cores/core[22].u/vtc_blk/ctv_ring[88][183]_i_5_n_0
+                         LUT4 (Prop_lut4_I3_O)        0.124    22.360 r  cores/core[22].u/vtc_blk/ctv_ring[88][183]_i_1/O
+                         net (fo=4, unplaced)         0.473    22.833    cores/core[22].u/vtc_blk/ctv_ring[88][183]_i_5_0[5]
+                         LUT5 (Prop_lut5_I4_O)        0.124    22.957 r  cores/core[22].u/vtc_blk/app_blk[0][207]_i_36/O
+                         net (fo=1, unplaced)         0.000    22.957    cores/core[22].u/vtc_blk/app_blk[0][207]_i_36_n_0
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.533    23.490 r  cores/core[22].u/vtc_blk/app_blk_reg[0][207]_i_13/CO[3]
+                         net (fo=1, unplaced)         0.000    23.490    cores/core[22].u/vtc_blk/app_blk_reg[0][207]_i_13_n_0
+                         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.281    23.771 r  cores/core[22].u/vtc_blk/app_blk_reg[0][207]_i_7/CO[0]
+                         net (fo=20, unplaced)        0.371    24.142    cores_n_2710
+                         LUT5 (Prop_lut5_I2_O)        0.367    24.509 r  app_blk[0][206]_i_14/O
+                         net (fo=1, unplaced)         0.449    24.958    app_blk[0][206]_i_14_n_0
+                         LUT6 (Prop_lut6_I5_O)        0.124    25.082 r  app_blk[0][206]_i_10/O
+                         net (fo=7, unplaced)         0.484    25.566    app_blk[0][206]_i_10_n_0
+                         LUT4 (Prop_lut4_I1_O)        0.124    25.690 r  app_blk[0][203]_i_4/O
+                         net (fo=12, unplaced)        0.950    26.640    app_blk[0][203]_i_4_n_0
+                         LUT6 (Prop_lut6_I1_O)        0.124    26.764 r  app_blk[0][163]_i_6/O
+                         net (fo=1, unplaced)         0.000    26.764    app_blk[0][163]_i_6_n_0
+                         MUXF7 (Prop_muxf7_I1_O)      0.247    27.011 r  app_blk_reg[0][163]_i_3/O
+                         net (fo=1, unplaced)         0.452    27.463    app_blk_reg[0][163]_i_3_n_0
+                         LUT6 (Prop_lut6_I4_O)        0.298    27.761 r  app_blk[0][163]_i_1/O
+                         net (fo=1, unplaced)         0.000    27.761    app_blk__2[163]
+                         FDRE                                         r  app_blk_reg[0][163]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        5.000     5.000 r  
+                                                      0.000     5.000 r  clk (IN)
+                         net (fo=9818, unset)         0.924     5.924    clk
+                         FDRE                                         r  app_blk_reg[0][163]/C
+                         clock pessimism              0.000     5.924    
+                         clock uncertainty           -0.035     5.889    
+                         FDRE (Setup_fdre_C_D)        0.077     5.966    app_blk_reg[0][163]
+  -------------------------------------------------------------------
+                         required time                          5.966    
+                         arrival time                         -27.761    
+  -------------------------------------------------------------------
+                         slack                                -21.795    
+
+Slack (VIOLATED) :        -21.795ns  (required time - arrival time)
+  Source:                 row_cnt_reg[3]/C
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            app_blk_reg[0][164]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (clk rise@5.000ns - clk rise@0.000ns)
+  Data Path Delay:        26.788ns  (logic 8.113ns (30.286%)  route 18.675ns (69.714%))
+  Logic Levels:           32  (CARRY4=7 LUT3=2 LUT4=6 LUT5=5 LUT6=11 MUXF7=1)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 5.924 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=9818, unset)         0.973     0.973    clk
+                         FDCE                                         r  row_cnt_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+                         FDCE (Prop_fdce_C_Q)         0.518     1.491 r  row_cnt_reg[3]/Q
+                         net (fo=153, unplaced)       0.851     2.342    cores/core[15].u/vtc_blk/app_blk_reg[22][167][3]
+                         LUT4 (Prop_lut4_I1_O)        0.295     2.637 f  cores/core[15].u/vtc_blk/vtc_out3__143_carry_i_16__0/O
+                         net (fo=131, unplaced)       1.008     3.645    cores/core[22].u/vtc_blk/vtc_out3__143_carry__0_i_17__17_0
+                         LUT6 (Prop_lut6_I0_O)        0.124     3.769 r  cores/core[22].u/vtc_blk/vtc_out3__143_carry__0_i_11__8/O
+                         net (fo=1, unplaced)         0.449     4.218    cores/core[22].u/vtc_blk/vtc_out3__143_carry__0_i_11__8_n_0
+                         LUT5 (Prop_lut5_I0_O)        0.124     4.342 r  cores/core[22].u/vtc_blk/vtc_out3__143_carry__0_i_2__23/O
+                         net (fo=3, unplaced)         0.657     4.999    cores/core[22].u/vtc_blk/row_cnt_reg[3]_rep__16_0[1]
+                         CARRY4 (Prop_carry4_DI[1]_O[3])
+                                                      0.629     5.628 f  cores/core[22].u/vtc_blk/vtc_out3__143_carry__0/O[3]
+                         net (fo=26, unplaced)        0.684     6.312    cores/core[22].u/vtc_blk/p_1_in1_in
+                         LUT5 (Prop_lut5_I2_O)        0.307     6.619 f  cores/core[22].u/vtc_blk/p_1_out_carry_i_59__2/O
+                         net (fo=6, unplaced)         0.934     7.553    cores/core[22].u/vtc_blk/p_1_out_carry_i_59__2_n_0
+                         LUT6 (Prop_lut6_I3_O)        0.124     7.677 f  cores/core[22].u/vtc_blk/p_1_out_carry_i_51__2/O
+                         net (fo=5, unplaced)         0.930     8.607    cores/core[22].u/vtc_blk/p_1_out_carry_i_51__2_n_0
+                         LUT6 (Prop_lut6_I1_O)        0.124     8.731 r  cores/core[22].u/vtc_blk/p_1_out_carry_i_49__1/O
+                         net (fo=1, unplaced)         0.449     9.180    cores/core[22].u/vtc_blk/p_1_out_carry_i_49__1_n_0
+                         LUT6 (Prop_lut6_I0_O)        0.124     9.304 r  cores/core[22].u/vtc_blk/p_1_out_carry_i_15__2/O
+                         net (fo=10, unplaced)        0.945    10.249    cores/core[22].u/vtc_blk/p_1_out_carry_i_15__2_n_0
+                         LUT4 (Prop_lut4_I0_O)        0.153    10.402 r  cores/core[22].u/vtc_blk/p_0_out__4_carry_i_29__2/O
+                         net (fo=1, unplaced)         0.000    10.402    cores/core[22].u/vtc_blk/p_0_out__4_carry_i_29__2_n_0
+                         CARRY4 (Prop_carry4_DI[2]_CO[3])
+                                                      0.432    10.834 r  cores/core[22].u/vtc_blk/p_0_out__4_carry_i_20__2/CO[3]
+                         net (fo=10, unplaced)        0.961    11.795    cores/core[22].u/vtc_blk/p_0_out__4_carry_i_20__2_n_0
+                         LUT3 (Prop_lut3_I1_O)        0.124    11.919 f  cores/core[22].u/vtc_blk/p_0_out__4_carry_i_11__2/O
+                         net (fo=25, unplaced)        0.514    12.433    cores/core[22].u/vtc_blk/p_0_out__4_carry_i_11__2_n_0
+                         LUT6 (Prop_lut6_I5_O)        0.124    12.557 r  cores/core[22].u/vtc_blk/fmin_return1__4_carry_i_29__2/O
+                         net (fo=2, unplaced)         0.485    13.042    cores/core[22].u/vtc_blk/fmin_return1__4_carry_i_29__2_n_0
+                         CARRY4 (Prop_carry4_DI[2]_CO[3])
+                                                      0.404    13.446 r  cores/core[22].u/vtc_blk/fmin_return1_carry_i_63__2/CO[3]
+                         net (fo=17, unplaced)        0.974    14.420    cores/core[22].u/vtc_blk/fmin_return1_carry_i_63__2_n_0
+                         LUT4 (Prop_lut4_I3_O)        0.124    14.544 f  cores/core[22].u/vtc_blk/fmin_return1_carry_i_53__2/O
+                         net (fo=3, unplaced)         0.920    15.464    cores/core[22].u/vtc_blk/fmin_return1_carry_i_53__2_n_0
+                         LUT6 (Prop_lut6_I2_O)        0.124    15.588 f  cores/core[22].u/vtc_blk/fmin_return1_carry_i_24__2/O
+                         net (fo=3, unplaced)         0.467    16.055    cores/core[22].u/vtc_blk/fmin_return1_carry_i_24__2_n_0
+                         LUT6 (Prop_lut6_I5_O)        0.124    16.179 r  cores/core[22].u/vtc_blk/fmin_return1_carry_i_4__2/O
+                         net (fo=1, unplaced)         0.333    16.512    cores/core[22].u/cnu/ctv_ring[88][180]_i_26[0]
+                         CARRY4 (Prop_carry4_DI[0]_CO[3])
+                                                      0.550    17.062 r  cores/core[22].u/cnu/fmin_return1_carry/CO[3]
+                         net (fo=10, unplaced)        0.961    18.023    cores/core[22].u/vtc_blk/ctv_ring[88][180]_i_10_0[0]
+                         LUT6 (Prop_lut6_I5_O)        0.124    18.147 r  cores/core[22].u/vtc_blk/ctv_ring[88][180]_i_26/O
+                         net (fo=1, unplaced)         0.449    18.596    cores/core[22].u/vtc_blk/ctv_ring[88][180]_i_26_n_0
+                         LUT5 (Prop_lut5_I4_O)        0.124    18.720 r  cores/core[22].u/vtc_blk/ctv_ring[88][180]_i_10/O
+                         net (fo=2, unplaced)         0.650    19.370    cores/core[22].u/vtc_blk/fmin_return1_carry_i_18__2_0[1]
+                         CARRY4 (Prop_carry4_DI[1]_O[2])
+                                                      0.566    19.936 r  cores/core[22].u/vtc_blk/ctv_ring_reg[88][180]_i_6/O[2]
+                         net (fo=16, unplaced)        0.506    20.442    cores/core[22].u/vtc_blk/ctv_ring_reg[88][180]_i_6_n_5
+                         LUT3 (Prop_lut3_I2_O)        0.301    20.743 r  cores/core[22].u/vtc_blk/ctv_ring[88][179]_i_3/O
+                         net (fo=3, unplaced)         0.920    21.663    cores/core[22].u/vtc_blk/ctv_ring[88][179]_i_3_n_0
+                         LUT4 (Prop_lut4_I1_O)        0.124    21.787 r  cores/core[22].u/vtc_blk/ctv_ring[88][183]_i_5/O
+                         net (fo=1, unplaced)         0.449    22.236    cores/core[22].u/vtc_blk/ctv_ring[88][183]_i_5_n_0
+                         LUT4 (Prop_lut4_I3_O)        0.124    22.360 r  cores/core[22].u/vtc_blk/ctv_ring[88][183]_i_1/O
+                         net (fo=4, unplaced)         0.473    22.833    cores/core[22].u/vtc_blk/ctv_ring[88][183]_i_5_0[5]
+                         LUT5 (Prop_lut5_I4_O)        0.124    22.957 r  cores/core[22].u/vtc_blk/app_blk[0][207]_i_36/O
+                         net (fo=1, unplaced)         0.000    22.957    cores/core[22].u/vtc_blk/app_blk[0][207]_i_36_n_0
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.533    23.490 r  cores/core[22].u/vtc_blk/app_blk_reg[0][207]_i_13/CO[3]
+                         net (fo=1, unplaced)         0.000    23.490    cores/core[22].u/vtc_blk/app_blk_reg[0][207]_i_13_n_0
+                         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.281    23.771 r  cores/core[22].u/vtc_blk/app_blk_reg[0][207]_i_7/CO[0]
+                         net (fo=20, unplaced)        0.371    24.142    cores_n_2710
+                         LUT5 (Prop_lut5_I2_O)        0.367    24.509 r  app_blk[0][206]_i_14/O
+                         net (fo=1, unplaced)         0.449    24.958    app_blk[0][206]_i_14_n_0
+                         LUT6 (Prop_lut6_I5_O)        0.124    25.082 r  app_blk[0][206]_i_10/O
+                         net (fo=7, unplaced)         0.484    25.566    app_blk[0][206]_i_10_n_0
+                         LUT4 (Prop_lut4_I1_O)        0.124    25.690 r  app_blk[0][204]_i_4/O
+                         net (fo=12, unplaced)        0.950    26.640    app_blk[0][204]_i_4_n_0
+                         LUT6 (Prop_lut6_I1_O)        0.124    26.764 r  app_blk[0][164]_i_6/O
+                         net (fo=1, unplaced)         0.000    26.764    app_blk[0][164]_i_6_n_0
+                         MUXF7 (Prop_muxf7_I1_O)      0.247    27.011 r  app_blk_reg[0][164]_i_3/O
+                         net (fo=1, unplaced)         0.452    27.463    app_blk_reg[0][164]_i_3_n_0
+                         LUT6 (Prop_lut6_I4_O)        0.298    27.761 r  app_blk[0][164]_i_1/O
+                         net (fo=1, unplaced)         0.000    27.761    app_blk__2[164]
+                         FDRE                                         r  app_blk_reg[0][164]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        5.000     5.000 r  
+                                                      0.000     5.000 r  clk (IN)
+                         net (fo=9818, unset)         0.924     5.924    clk
+                         FDRE                                         r  app_blk_reg[0][164]/C
+                         clock pessimism              0.000     5.924    
+                         clock uncertainty           -0.035     5.889    
+                         FDRE (Setup_fdre_C_D)        0.077     5.966    app_blk_reg[0][164]
+  -------------------------------------------------------------------
+                         required time                          5.966    
+                         arrival time                         -27.761    
+  -------------------------------------------------------------------
+                         slack                                -21.795    
+
+
+
+
+
+Pulse Width Checks
+--------------------------------------------------------------------------------------
+Clock Name:         clk
+Waveform(ns):       { 0.000 2.500 }
+Period(ns):         5.000
+Sources:            { clk }
+
+Check Type        Corner  Lib Pin     Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location  Pin
+Min Period        n/a     FDPE/C      n/a            1.000         5.000       4.000                FSM_onehot_state_reg[0]/C
+Min Period        n/a     FDCE/C      n/a            1.000         5.000       4.000                FSM_onehot_state_reg[1]/C
+Min Period        n/a     FDCE/C      n/a            1.000         5.000       4.000                FSM_onehot_state_reg[2]/C
+Min Period        n/a     FDCE/C      n/a            1.000         5.000       4.000                FSM_onehot_state_reg[3]/C
+Min Period        n/a     FDCE/C      n/a            1.000         5.000       4.000                FSM_onehot_state_reg[4]/C
+Low Pulse Width   Slow    SRL16E/CLK  n/a            0.980         2.500       1.520                ctv_ring_reg[10][0]_srl10/CLK
+Low Pulse Width   Fast    SRL16E/CLK  n/a            0.980         2.500       1.520                ctv_ring_reg[10][0]_srl10/CLK
+Low Pulse Width   Slow    SRL16E/CLK  n/a            0.980         2.500       1.520                ctv_ring_reg[10][100]_srl10/CLK
+Low Pulse Width   Fast    SRL16E/CLK  n/a            0.980         2.500       1.520                ctv_ring_reg[10][100]_srl10/CLK
+Low Pulse Width   Slow    SRL16E/CLK  n/a            0.980         2.500       1.520                ctv_ring_reg[10][103]_srl10/CLK
+High Pulse Width  Slow    SRL16E/CLK  n/a            0.980         2.500       1.520                ctv_ring_reg[10][0]_srl10/CLK
+High Pulse Width  Fast    SRL16E/CLK  n/a            0.980         2.500       1.520                ctv_ring_reg[10][0]_srl10/CLK
+High Pulse Width  Slow    SRL16E/CLK  n/a            0.980         2.500       1.520                ctv_ring_reg[10][100]_srl10/CLK
+High Pulse Width  Fast    SRL16E/CLK  n/a            0.980         2.500       1.520                ctv_ring_reg[10][100]_srl10/CLK
+High Pulse Width  Slow    SRL16E/CLK  n/a            0.980         2.500       1.520                ctv_ring_reg[10][103]_srl10/CLK
+
+
+

@@ -1,62 +1,67 @@
 # IEEE 802.11n QC-LDPC decoder
 
-This repository is prepared from the working SystemVerilog project at `ldpc_decoder_wip_working/ldpc_decoder`. The original 19 `.sv` RTL files and ten `.v` testbenches are preserved. The ZedBoard implementation reports in `vivado/reports_board/` are included as measured evidence.
+This repository contains the **SystemVerilog project used for the saved Vivado results**. It preserves the working `rtl/*.sv` sources and `tb/*.v` testbenches. The board implementation uses a 648-bit, rate-1/2 QC-LDPC code (`Z=27`, 12 × 24 base matrix) on a ZedBoard (`xc7z020clg484-1`).
 
-## Design
+Start with [result.md](result.md) for the measured comparison of `board`, `pipe`, `zed`, and `serial`. The `par` report directory is empty, so it has no result to compare.
 
-| Item | Value |
+## Project layout
+
+| Path | What it contains |
 | --- | --- |
-| Code | IEEE 802.11n QC-LDPC, rate 1/2 |
-| Codeword / information length | 648 / 324 bits |
-| Circulant size | 27 |
-| Base matrix | 12 rows × 24 columns (`matrix/protoH_648_12.txt`) |
-| Board top | `zed_demo_top` |
-| Decoder in the board top | `ldpc_pipe_core` (default `PIPE=1`) |
-| Pipelined core | 14 check-node cores, two passes, 39 clocks per iteration, up to 20 iterations |
-| Board clock | `GCLK` = 100 MHz |
-| Implemented decoder clock | MMCM output = 142.857 MHz (`CLK_DIV=7`) |
+| `rtl/` | 19 canonical SystemVerilog `.sv` files. `zed_demo_top` is the board top. |
+| `tb/` | Ten `.v` testbenches, compiled with SystemVerilog support when they connect to `.sv` modules. |
+| `matrix/` | IEEE 802.11n rate-1/2 base parity-check matrix. |
+| `python/` | Reference decoders and generators for frames, ROM contents, and generated RTL. Requires NumPy. |
+| `sim/` | Shell regressions, checked-in vectors, model outputs, and saved demo comparison. |
+| `vivado/` | Build and simulation Tcl scripts, XDC constraints, and saved `reports_<type>/` results. See [Vivado instructions](vivado/README.md). |
+| `synth_genus.tcl` | Separate ASIC core synthesis experiment; it is not the source of the FPGA results in `result.md`. |
 
-The board top contains a test-frame ROM, loader, decoder, output checker, switches, and LEDs. Other RTL variants are included for serial, generic parallel, and generated 27-way layered decoding. The pipelined core uses a flooding schedule with delta updates to the APP values. `rtl/` contains `.sv` files; `tb/` contains `.v` files.
+## Decoder variants
 
-## Layout
+| Type | Top module | Role |
+| --- | --- | --- |
+| `board` | `zed_demo_top` | Full ZedBoard demo: MMCM, test-frame ROM, loader, pipelined decoder, checker, switches, LEDs. |
+| `pipe` | `ldpc_pipe_core` | Out-of-context pipelined decoder; flooding schedule, 14 check-node cores, two passes, 39 clocks per iteration. |
+| `zed` | `ldpc_decoder_zed` | Generated 27-way layered core with matrix connections compiled into wiring. |
+| `serial` | `ldpc_decoder_top` | One check-node layered decoder. |
+| `par` | `ldpc_decoder_par` | Generic 27-way parallel core; included in source, but no saved result in `reports_par/`. |
 
-| Directory | Purpose |
-| --- | --- |
-| `rtl/` | Canonical SystemVerilog RTL; board source selection is in `vivado/build_board.tcl`. |
-| `tb/` | Verilog testbenches. |
-| `matrix/` | QC-LDPC base matrix. |
-| `python/` | Bit-accurate models and vector/RTL generators. |
-| `sim/` | Regression scripts, fixtures, and saved demo comparisons. |
-| `vivado/` | Build, simulation, synthesis, constraints, and the six tracked `reports_board/*.rpt` reports. |
-| `docs/RESULTS.md` | Results taken from the implementation reports and throughput calculation. |
+The board's 100 MHz input is `GCLK`. Its MMCM uses `CLK_DIV=7` in `rtl/zed_demo_top.sv`, giving the implemented decoder clock **142.857 MHz (7 ns)**. The `pipe`, `zed`, and `serial` out-of-context reports instead use a **200 MHz (5 ns)** direct `clk` constraint. Their timing results must be compared with this difference in mind.
 
-## Measured board results
+## Reproduce the board build
 
-The supplied Vivado 2022.2 implementation report for `xc7z020clg484-1` (28 November 2026) shows **+0.098 ns worst setup slack** at a **7.000 ns / 142.857 MHz decoder clock**, with zero failing setup endpoints. It uses 37,131 slice LUTs, 27,151 slice registers, and three block-RAM tiles. The power report estimates 0.915 W total on-chip power with **Low** confidence. See [RESULTS.md](docs/RESULTS.md) for source names, detailed figures, and calculation limits.
-
-The paper-style throughput formula `T = frequency × block length / (cycles per iteration × iterations)` gives **237.36 Mb/s coded-bit throughput at ten iterations** and **118.68 Mb/s at twenty iterations**, using 142.857 MHz, 648 bits, and 39 cycles. These values exclude startup, loading, and readback overhead; they are calculations, not measured board throughput.
-
-## Build and simulation
-
-Run from the repository root. Install NumPy for the Python models: `python3 -m pip install -r requirements.txt`.
+Install Vivado for the Zynq-7020 target. Run from the repository root:
 
 ```sh
 vivado -mode batch -source vivado/build_board.tcl
-sh sim/run_regression_demo.sh
 ```
 
-The board script uses `rtl/*.sv`, `vivado/zed_demo.xdc`, and top `zed_demo_top`. That XDC constrains the board's `GCLK` to 10 ns; Vivado derives the MMCM's 7 ns decoder clock. `vivado/clk.xdc` is for a direct-`clk` out-of-context core, so do not add it to the board build.
+This creates `vivado/proj_board/`, runs synthesis and implementation, writes a bitstream, and refreshes `vivado/reports_board/`. Generated project files and checkpoints are ignored by Git; the human-readable `.rpt` files are tracked. The board flow uses `vivado/zed_demo.xdc` to constrain `GCLK` at 10 ns. Do not add `vivado/clk.xdc` to the board project; it applies to out-of-context cores with a `clk` port. Confirm the board pin assignments against the ZedBoard master XDC before programming hardware.
 
-The regression scripts and Python generators in this GitHub copy have been updated to point at `.sv` RTL and project-relative paths. The measured reports belong to the untouched source snapshot; no new Vivado implementation has been run on this prepared copy. The existing `sim/demo_rtl.txt` and `sim/demo_model.txt` agree on all eight stored frames. Other regression flows still need a fresh run on the destination machine.
+## Run simulations and models
 
-`synth_genus.tcl` targets the pipelined decoder core, not the FPGA board wrapper. Set `GENUS_LIB_DIR` to the directory containing `fast_vdd1v0_basicCells.lib` and run Genus with SystemVerilog support. No successful ASIC timing, area, or power result is included here.
-
-## GitHub
-
-Generated Vivado projects, checkpoints, logs, and simulator binaries are ignored; the board reports are tracked. This directory is a separate copy, so the original working folder and full backup remain untouched. To publish, create an empty GitHub repository, then set its URL as `origin` and push the `main` branch. Do not commit proprietary standard-cell libraries or machine-specific Vivado caches.
+Install Python 3, NumPy (`python3 -m pip install -r requirements.txt`), Icarus Verilog, and `vvp`. Run from the repository root:
 
 ```sh
-git commit -m "Add QC-LDPC decoder and board results"
+sh sim/run_regression_demo.sh
+sh sim/run_regression_pipe.sh
+sh sim/run_regression_zed.sh
+sh sim/run_regression_par.sh
+sh sim/run_regression.sh
+```
+
+The demo regression compares `sim/demo_rtl.txt` with `sim/demo_model.txt`; the saved files match on all eight frames. The scripts can regenerate vectors and RTL. Generators in `python/` now resolve paths from their own location and write `.sv` files, so inspect `git diff` after a regression before committing regenerated sources. These commands describe how to run the flows; only the saved demo comparison and reports are evidence included here.
+
+## Other Vivado and Genus runs
+
+See [vivado/README.md](vivado/README.md) for every type's synthesis, implementation, and XSIM commands. The `pipe`, `zed`, `serial`, and `par` cores are too wide for direct board I/O; `vivado/run_synth.tcl` uses out-of-context mode. `synth_genus.tcl` reads the pipelined core as SystemVerilog and needs an external standard-cell library directory through `GENUS_LIB_DIR`. No completed Genus result is included in the FPGA comparison.
+
+## GitHub and preservation
+
+This is a separate Git-ready copy. The Desktop working project was not edited, and a complete snapshot is stored in a separate backup folder. `.gitignore` excludes Vivado caches, generated projects, checkpoints, logs, and simulator binaries while retaining all available result reports. After reviewing the staged files, create an empty GitHub repository and publish this copy:
+
+```sh
+git commit -m "Add LDPC decoder and Vivado comparisons"
 git remote add origin <your-GitHub-repository-URL>
 git push -u origin main
 ```
