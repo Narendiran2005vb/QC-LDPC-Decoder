@@ -82,3 +82,46 @@ The later Verilog `zed_soc_top` implementation and Cadence ASIC runs are documen
 ![Innovus timing and DRC](project_results/cadence/images/ldpc_pipe_core_drc_timing.png)
 
 The results correspond to the later Verilog implementation. The existing SystemVerilog comparison in [result.md](result.md) remains the source for this repository's original board, pipe, zed and serial variants.
+
+### Routed ZedBoard results
+
+| Measurement | Result |
+|---|---:|
+| Decoder clock | 142.857 MHz (7 ns) |
+| Setup WNS / hold WHS | +0.172 ns / +0.023 ns |
+| Slice LUTs / registers | 37,126 / 27,103 |
+| BRAM tiles / DSPs | 3 / 0 |
+| DRC / methodology violations | 0 / 0 |
+| Vectorless on-chip power estimate | 2.456 W |
+
+The [timing](project_results/vivado/timing_impl.rpt), [utilization](project_results/vivado/util_impl.rpt), [power](project_results/vivado/power_impl.rpt), and [DRC](project_results/vivado/drc_impl.rpt) reports contain the saved implementation evidence.
+
+![Vivado top schematic](project_results/vivado/images/vivado_top_schematic.png)
+![Vivado device layout](project_results/vivado/images/vivado_device_layout.png)
+
+### Cadence synthesis and physical design
+
+| Block | Genus cell area (µm²) | Innovus setup slack | Innovus hold slack |
+|---|---:|---:|---:|
+| check_node_unit | 1,567.454 | +0.132 ns | N/A, combinational |
+| pipe_cnu | 9,169.362 | +2.997 ns | +0.002 ns |
+| ldpc_pipe_core | 434,615.994 | +0.394 ns | −0.243 ns |
+
+All three blocks report zero Innovus DRC and connectivity violations. The full decoder's hold violation remains open. Its [post-route setup](project_results/cadence/ldpc_pipe_core_postroute_setup.rpt), [hold](project_results/cadence/ldpc_pipe_core_postroute_hold.rpt), [DRC](project_results/cadence/ldpc_pipe_core_drc.rpt), and [connectivity](project_results/cadence/ldpc_pipe_core_connectivity.rpt) reports provide the detailed results.
+
+![CNU Genus summary](project_results/cadence/images/cnu_reports_summary.png)
+![Pipelined CNU Genus summary](project_results/cadence/images/pipe_cnu_reports_summary.png)
+![Decoder Genus summary](project_results/cadence/images/ldpc_pipe_core_reports_summary.png)
+![CNU Innovus DRC and timing](project_results/cadence/images/cnu_drc_timing.png)
+![Pipelined CNU Innovus DRC and timing](project_results/cadence/images/pipe_cnu_drc_timing.png)
+![Decoder Innovus DRC and timing](project_results/cadence/images/ldpc_pipe_core_drc_timing.png)
+
+### Simulation images
+
+The [verification logs](project_results/verification) contain the saved CNU, lane and pipeline checks. Board-level outcomes are simulation results; physical-board testing remains pending.
+
+![CNU waveform](project_results/cadence/images/cnu_waveform.png)
+![Pipelined CNU waveform](project_results/cadence/images/pipe_cnu_waveform.png)
+![Decoder waveform](project_results/cadence/images/ldpc_pipe_core_waveform.png)
+![Block simulation](project_results/images/blk_2_sim_final_1.png)
+![Final simulation output](project_results/images/final_sim_op_1.png)
