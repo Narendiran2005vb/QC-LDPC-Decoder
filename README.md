@@ -129,3 +129,22 @@ The [verification logs](project_results/verification) contain the saved CNU, lan
 ### FPGA programming artifacts
 
 The [ZedBoard bitstream](project_results/fpga/zed_soc_top.bit), [routed checkpoint](project_results/fpga/zed_soc_top_routed.dcp), and [checksums](project_results/fpga/SHA256SUMS.txt) accompany the later `zed_soc_top` implementation. The physical board test remains pending.
+
+### Genus synthesis results
+
+[Genus reports](project_results/genus/reports) contain area, cell, power, QoR and timing data for the standalone CNU, pipelined CNU and 14-core decoder.
+
+![Standalone CNU schematic](project_results/genus/images/cnu_schematic.gif)
+![Pipelined CNU schematic](project_results/genus/images/pipe_cnu_schematic.gif)
+![Decoder schematic](project_results/genus/images/ldpc_pipe_core_schematic.gif)
+![Decoder critical path](project_results/genus/images/ldpc_pipe_core_timing_crit.png)
+
+### Innovus physical design results
+
+[Innovus reports](project_results/innovus/reports) contain post-route setup and hold, DRC, connectivity and implementation summaries. The full decoder has an open −0.243 ns hold violation.
+
+![Decoder floorplan](project_results/innovus/images/ldpc_pipe_core_floorplan.gif)
+![Decoder placement](project_results/innovus/images/ldpc_pipe_core_placed.gif)
+![Decoder clock tree](project_results/innovus/images/ldpc_pipe_core_cts.gif)
+![Decoder routing](project_results/innovus/images/ldpc_pipe_core_routed.gif)
+![Pipelined CNU routing](project_results/innovus/images/pipe_cnu_routed.gif)
