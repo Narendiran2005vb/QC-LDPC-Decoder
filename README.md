@@ -65,3 +65,20 @@ git commit -m "Add LDPC decoder and Vivado comparisons"
 git remote add origin <your-GitHub-repository-URL>
 git push -u origin main
 ```
+
+## Additional project implementation evidence
+
+The later Verilog `zed_soc_top` implementation and Cadence ASIC runs are documented in [Dharani Teja's repository](https://github.com/Dharaniteja19/qc-ldpc-zedboard). Their saved evidence is collected here under [project_results](project_results). The board run targets a 7 ns decoder clock and reports +0.172 ns setup slack and +0.023 ns hold slack. The ASIC decoder core reports +0.394 ns setup slack and an open −0.243 ns hold violation.
+
+| Stage | Evidence |
+|---|---|
+| [Vivado](project_results/vivado) | Timing, utilization, power, DRC, device layout and schematic |
+| [Cadence](project_results/cadence) | Genus and Innovus reports, SimVision waveforms and layout screenshots |
+| [FPGA](project_results/fpga) | Routed implementation reports |
+| [Verification](project_results/verification) | Saved CNU, lane and pipeline logs |
+
+![Vivado device layout](project_results/vivado/images/vivado_device_layout.png)
+![Decoder waveform](project_results/cadence/images/ldpc_pipe_core_waveform.png)
+![Innovus timing and DRC](project_results/cadence/images/ldpc_pipe_core_drc_timing.png)
+
+The results correspond to the later Verilog implementation. The existing SystemVerilog comparison in [result.md](result.md) remains the source for this repository's original board, pipe, zed and serial variants.

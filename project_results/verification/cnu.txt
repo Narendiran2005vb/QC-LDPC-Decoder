@@ -1,0 +1,1 @@
+PASS: 13056 vectors; widths 3/5/8/12, degrees 2/7/8/17, correction enabled/disabled

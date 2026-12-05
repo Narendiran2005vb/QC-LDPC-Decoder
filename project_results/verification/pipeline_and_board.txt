@@ -1,0 +1,4 @@
+PASS: pipe_cnu == lane_core arithmetic on 20000 vectors (ctv_new, delta, parity), full pipeline
+PASS: all 12 pipeline frames match the independent model
+Hard noisy frames may reach the iteration limit; agreement with the model is required.
+PASS: all 8 board-demo frames match the stored reference

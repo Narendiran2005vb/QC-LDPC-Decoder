@@ -1,0 +1,1 @@
+PASS: 800 core-array vectors, widths 5/8, degrees 2/3/7/8, Z=2
