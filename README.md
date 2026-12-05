@@ -125,3 +125,7 @@ The [verification logs](project_results/verification) contain the saved CNU, lan
 ![Decoder waveform](project_results/cadence/images/ldpc_pipe_core_waveform.png)
 ![Block simulation](project_results/images/blk_2_sim_final_1.png)
 ![Final simulation output](project_results/images/final_sim_op_1.png)
+
+### FPGA programming artifacts
+
+The [ZedBoard bitstream](project_results/fpga/zed_soc_top.bit), [routed checkpoint](project_results/fpga/zed_soc_top_routed.dcp), and [checksums](project_results/fpga/SHA256SUMS.txt) accompany the later `zed_soc_top` implementation. The physical board test remains pending.
