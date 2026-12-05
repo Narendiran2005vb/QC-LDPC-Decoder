@@ -77,9 +77,9 @@ The later Verilog `zed_soc_top` implementation and Cadence ASIC runs are documen
 | [FPGA](project_results/fpga) | Routed implementation reports |
 | [Verification](project_results/verification) | Saved CNU, lane and pipeline logs |
 
-![Vivado device layout](project_results/vivado/images/vivado_device_layout.png)
-![Decoder waveform](project_results/cadence/images/ldpc_pipe_core_waveform.png)
-![Innovus timing and DRC](project_results/cadence/images/ldpc_pipe_core_drc_timing.png)
+<img src="project_results/vivado/images/vivado_device_layout.png" alt="Vivado device layout" width="560">
+<img src="project_results/cadence/images/ldpc_pipe_core_waveform.png" alt="Decoder waveform" width="560">
+<img src="project_results/cadence/images/ldpc_pipe_core_drc_timing.png" alt="Innovus timing and DRC" width="560">
 
 The results correspond to the later Verilog implementation. The existing SystemVerilog comparison in [result.md](result.md) remains the source for this repository's original board, pipe, zed and serial variants.
 
@@ -96,8 +96,8 @@ The results correspond to the later Verilog implementation. The existing SystemV
 
 The [timing](project_results/vivado/timing_impl.rpt), [utilization](project_results/vivado/util_impl.rpt), [power](project_results/vivado/power_impl.rpt), and [DRC](project_results/vivado/drc_impl.rpt) reports contain the saved implementation evidence.
 
-![Vivado top schematic](project_results/vivado/images/vivado_top_schematic.png)
-![Vivado device layout](project_results/vivado/images/vivado_device_layout.png)
+<img src="project_results/vivado/images/vivado_top_schematic.png" alt="Vivado top schematic" width="560">
+<img src="project_results/vivado/images/vivado_device_layout.png" alt="Vivado device layout" width="560">
 
 ### Cadence synthesis and physical design
 
@@ -109,22 +109,22 @@ The [timing](project_results/vivado/timing_impl.rpt), [utilization](project_resu
 
 All three blocks report zero Innovus DRC and connectivity violations. The full decoder's hold violation remains open. Its [post-route setup](project_results/cadence/ldpc_pipe_core_postroute_setup.rpt), [hold](project_results/cadence/ldpc_pipe_core_postroute_hold.rpt), [DRC](project_results/cadence/ldpc_pipe_core_drc.rpt), and [connectivity](project_results/cadence/ldpc_pipe_core_connectivity.rpt) reports provide the detailed results.
 
-![CNU Genus summary](project_results/cadence/images/cnu_reports_summary.png)
-![Pipelined CNU Genus summary](project_results/cadence/images/pipe_cnu_reports_summary.png)
-![Decoder Genus summary](project_results/cadence/images/ldpc_pipe_core_reports_summary.png)
-![CNU Innovus DRC and timing](project_results/cadence/images/cnu_drc_timing.png)
-![Pipelined CNU Innovus DRC and timing](project_results/cadence/images/pipe_cnu_drc_timing.png)
-![Decoder Innovus DRC and timing](project_results/cadence/images/ldpc_pipe_core_drc_timing.png)
+<img src="project_results/cadence/images/cnu_reports_summary.png" alt="CNU Genus summary" width="560">
+<img src="project_results/cadence/images/pipe_cnu_reports_summary.png" alt="Pipelined CNU Genus summary" width="560">
+<img src="project_results/cadence/images/ldpc_pipe_core_reports_summary.png" alt="Decoder Genus summary" width="560">
+<img src="project_results/cadence/images/cnu_drc_timing.png" alt="CNU Innovus DRC and timing" width="560">
+<img src="project_results/cadence/images/pipe_cnu_drc_timing.png" alt="Pipelined CNU Innovus DRC and timing" width="560">
+<img src="project_results/cadence/images/ldpc_pipe_core_drc_timing.png" alt="Decoder Innovus DRC and timing" width="560">
 
 ### Simulation images
 
 The [verification logs](project_results/verification) contain the saved CNU, lane and pipeline checks. Board-level outcomes are simulation results; physical-board testing remains pending.
 
-![CNU waveform](project_results/cadence/images/cnu_waveform.png)
-![Pipelined CNU waveform](project_results/cadence/images/pipe_cnu_waveform.png)
-![Decoder waveform](project_results/cadence/images/ldpc_pipe_core_waveform.png)
-![Block simulation](project_results/images/blk_2_sim_final_1.png)
-![Final simulation output](project_results/images/final_sim_op_1.png)
+<img src="project_results/cadence/images/cnu_waveform.png" alt="CNU waveform" width="560">
+<img src="project_results/cadence/images/pipe_cnu_waveform.png" alt="Pipelined CNU waveform" width="560">
+<img src="project_results/cadence/images/ldpc_pipe_core_waveform.png" alt="Decoder waveform" width="560">
+<img src="project_results/images/blk_2_sim_final_1.png" alt="Block simulation" width="560">
+<img src="project_results/images/final_sim_op_1.png" alt="Final simulation output" width="560">
 
 ### FPGA programming artifacts
 
@@ -134,17 +134,18 @@ The [ZedBoard bitstream](project_results/fpga/zed_soc_top.bit), [routed checkpoi
 
 [Genus reports](project_results/genus/reports) contain area, cell, power, QoR and timing data for the standalone CNU, pipelined CNU and 14-core decoder.
 
-![Standalone CNU schematic](project_results/genus/images/cnu_schematic.gif)
-![Pipelined CNU schematic](project_results/genus/images/pipe_cnu_schematic.gif)
-![Decoder schematic](project_results/genus/images/ldpc_pipe_core_schematic.gif)
-![Decoder critical path](project_results/genus/images/ldpc_pipe_core_timing_crit.png)
+<img src="project_results/genus/images/cnu_schematic.gif" alt="Standalone CNU schematic" width="560">
+<img src="project_results/genus/images/pipe_cnu_schematic.gif" alt="Pipelined CNU schematic" width="560">
+<img src="project_results/genus/images/ldpc_pipe_core_schematic.gif" alt="Decoder schematic" width="560">
+<img src="project_results/genus/images/ldpc_pipe_core_timing_crit.png" alt="Decoder critical path" width="560">
 
 ### Innovus physical design results
 
 [Innovus reports](project_results/innovus/reports) contain post-route setup and hold, DRC, connectivity and implementation summaries. The full decoder has an open −0.243 ns hold violation.
 
-![Decoder floorplan](project_results/innovus/images/ldpc_pipe_core_floorplan.gif)
-![Decoder placement](project_results/innovus/images/ldpc_pipe_core_placed.gif)
-![Decoder clock tree](project_results/innovus/images/ldpc_pipe_core_cts.gif)
-![Decoder routing](project_results/innovus/images/ldpc_pipe_core_routed.gif)
-![Pipelined CNU routing](project_results/innovus/images/pipe_cnu_routed.gif)
+<img src="project_results/innovus/images/ldpc_pipe_core_floorplan.gif" alt="Decoder floorplan" width="560">
+<img src="project_results/innovus/images/ldpc_pipe_core_placed.gif" alt="Decoder placement" width="560">
+<img src="project_results/innovus/images/ldpc_pipe_core_cts.gif" alt="Decoder clock tree" width="560">
+<img src="project_results/innovus/images/ldpc_pipe_core_routed.gif" alt="Decoder routing" width="560">
+<img src="project_results/innovus/images/pipe_cnu_routed.gif" alt="Pipelined CNU routing" width="560">
+
